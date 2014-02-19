@@ -1,10 +1,19 @@
 This is a sandbox to lay down all ideas and considerations NUT 3.0, and shape up a specification:
 
-- C++ transition for the core (new drivers, nutd, nutmon, nut-client)
-- asynchronous from end-to-end (use MQ)... energy efficient SW
-- nutd, with multiple backends (classic, dbus, MQ / MQTT, Upower, SNMP, ...)
-- needs UML diagrams (flows, class, ...)
-- drivers renamed to nutdrv-*
-- clients merged into nut-client
+Architecture considerations
+---------------------------
 
-- link:https://github.com/networkupstools/nut/issues?milestone=2&state=open[Roadmap]
+* C++ transition for the core (new drivers, nutdrv-controller, nutd, nutmon, nut-client)
+* asynchronous from end-to-end (use MQ)... energy efficient SW
+* needs UML diagrams (flows, class, ...)
+
+Sandbox
+-------
+
+* Source tree reorganization
+* Naming transition
+  - nutd, with multiple back-end plugins (classic, dbus, MQ / MQTT, Upower, SNMP, ...)
+  - drivers renamed to nutdrv-*
+  - clients merged into nut-client
+
+* link:https://github.com/networkupstools/nut/issues?milestone=2&state=open[Roadmap]

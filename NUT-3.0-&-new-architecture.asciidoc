@@ -4,7 +4,7 @@ Architecture considerations
 ---------------------------
 
 * C++ transition for the core (new drivers, nutdrv-controller, nutd, nutmon, nut-client)
-* asynchronous from end-to-end (use MQ)... energy efficient SW
+* link:https://github.com/networkupstools/nut/issues/98[asynchronous communication] from end-to-end (use MQ)... energy efficient SW
 * needs UML diagrams (flows, class, ...)
 
 Sandbox

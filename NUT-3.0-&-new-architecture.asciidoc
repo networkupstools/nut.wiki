@@ -3,8 +3,17 @@ This is a sandbox to lay down all ideas and considerations NUT 3.0, and shape up
 Architecture considerations
 ---------------------------
 
-* C++ transition for the core (new drivers, nutdrv-controller, nutd, nutmon, nut-client)
-* link:https://github.com/networkupstools/nut/issues/98[asynchronous communication] from end-to-end (use MQ)... energy efficient SW
+1) C++ transition for the core (in parallel of the classic / historic core)
+
+* new drivers (nutdrv_*, external mapping, thread-safe code in libs, main.cpp loader / "empty shell", callbacks with real interface (not void/void))
+* nutdrv-controller
+* nutd
+* nutmon
+* nut-client
+* ...
+
+2) link:https://github.com/networkupstools/nut/issues/98[asynchronous communication] from end-to-end (use MQ)... energy efficient SW
+
 * needs UML diagrams (flows, class, ...)
 
 Sandbox

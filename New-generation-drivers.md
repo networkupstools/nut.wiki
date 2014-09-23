@@ -1,12 +1,25 @@
-* nutdrv_* naming
-  - nutdrv_repeater
-  - nutdrv_simu[lation]
-  - nutdrv_snmp
-  - nutdrv_modbus
-  - nutdrv_usbhid 
-  - ...
+1) Runtime architecture approaches
+
+2 options:
+
+- nutdrv_main (loader) + libnutdrv_<device_protocol> + libnutcomm_<communication_protocol>
+pros => minimize footprints, allow max. reuse, allow multiple communication interfaces (classic nut, snmp, ampq)
+cons => use libltdl
+
+
+2) Binaries naming convention
+
+Drivers (or driver libraries) will follow the (lib)nutdrv_* naming
+- (lib)nutdrv_skel
+- (lib)nutdrv_repeater
+- (lib)nutdrv_simu[lator]
+- (lib)nutdrv_snmp
+- (lib)nutdrv_modbus
+- (lib)nutdrv_usbhid 
+- ...
+
 * address generic driver with
   - a generic engine
-  - external mapping file, to ease adding new mapping while not overloading the driver,
-* thread-safe code in libs, and main.cpp loader / "empty shell",
+  - external mapping file, to ease adding new mapping and modifying existing ones, while not overloading the driver nor having to recompile it,
+* thread-safe code in libs, and main.cpp loader / "empty shell" (using symlinks...),
 * callbacks with real interface (not void/void))

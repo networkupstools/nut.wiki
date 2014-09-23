@@ -3,9 +3,12 @@
 2 options:
 
 - nutdrv_main (loader) + libnutdrv_<device_protocol> + libnutcomm_<communication_protocol>
-pros => minimize footprints, allow max. reuse, allow multiple communication interfaces (classic nut, snmp, ampq)
-cons => use libltdl
+  * pros => minimize footprints, allow max. reuse, allow multiple communication interfaces (classic nut, snmp, ampq), use symlink
+  * cons => use libltdl
 
+- classic (current) style monolithic (static) compilation
+  * pros => classic, known, no libltdl, 
+  * cons => not flexible, doesn't allow other communication interfaces (classic nut, snmp, ampq), 
 
 2) Binaries naming convention
 

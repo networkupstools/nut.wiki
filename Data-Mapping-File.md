@@ -27,25 +27,24 @@ Sandbox
 - how to address code-snippets inlined (small data processing functions, that are not present in the driver)?
 - preliminary format:
   * variables declaration:
-
-> [<nut varname>]
-> varname = "<variable name, depending on the protocol>"
-> flags = "driver specific flags..."
-> default_value = "..."
-> function = "function or lookup table to process data values (can be empty or omitted)"
+    [<nut varname>]
+    varname = "<variable name, depending on the protocol>"
+    flags = "driver specific flags..."
+    default_value = "..."
+    function = "function or lookup table to process data values (can be empty or omitted)"
 
   * values lookup declaration:
 
-> [<value lookup name>]
-> ...
+    [<value lookup name>]
+    ...
 
 - examples:
   * variables declaration:
 
-> [device.model]
-> varname = ".1.3.6.1.4.1.534.6.6.7.1.2.1.2.0"
-> flags = "ST_FLAG_STRING SU_FLAG_STATIC"
-> default_value = "Eaton Powerware ePDU"
+    [device.model]
+    varname = ".1.3.6.1.4.1.534.6.6.7.1.2.1.2.0"
+    flags = "ST_FLAG_STRING SU_FLAG_STATIC"
+    default_value = "Eaton Powerware ePDU"
 
   * values lookup declaration:
-> 
+    

@@ -78,3 +78,94 @@ Note: these field(s) are optional!
 |:-----------|:------------|:------------|
 |_*ExtensionLibrary*_|Name or path to a library (.so, .dll) that provides additional callback functions<br>to process data. For more details, refer to [On the conversion functions](#NUTDataMappingFiles-extlib_inlinedscript)|nutdrv_snmp_eaton_genesis.so|
 |_*Include*_|Directive to include an existing DMF into another one.<br>The use case is that a DMF may already exist in NUT, but with limited scope (entries).<br>And Eaton can extend this DMF with another one, possibly under a different license.|in Eaton_genesis_advanced (Eaton version)<br>=> Include Eaton_genesis_(NUT version)|
+
+Other directives are under consideration, such as:
+
+*   **Replace**: instead of extending an existing DMF, we may want to replace it.
+    Rationale: instead of extending an existing DMF, shipped with NUT, we may want to fully override it.
+    i.e. fully replace the provided DMF by another implementation. In this case, the Include directive would not be sufficient.
+
+### Specific entries (applicable to specific drivers)
+
+Specific global entries are mainly used for the initial matching of the right DMF by the drivers, or by the nut-scanner.
+Depending on the protocol, different strategies are used.
+
+#### <a name="snmp_sysObjectID"></a>SNMP driver
+
+For SNMP, the discovery / DMF matching strategy is that:
+
+*     We try first to match the sysObjectID, when provided.
+*     If sysObjectID is not missing, we use the provided device.model entry to match the DMF.
+*     This requires a general manifest file that provides these information, as it is currently with mib2nut_info_t.<br>The creation of this manifest file requires a script that iterates over all DMFs, and automatically create this file using the DMF information.
+
+**Note:** all these fields are mandatory!
+
+|Field|Details|Example|
+|:-----------|:------------|:------------|
+|*sysObjectID*|systemObjectID, allowing to detect if the DMF is applicable to a target (or discovered device)<br>**Note:**This can also be a list of sysOIDs.|.1.3.6.1.4.1.17373 |
+
+#### XML/HTTP (XML/PDC) driver
+
+...To be completed
+
+#### USB/HID driver
+
+...To be completed
+
+#### Modbus driver
+
+...To be completed
+
+## Data mapping entries
+
+### General considerations
+
+Data Mapping entries are the actual mapping between protocol specific data and NUT namespace.
+
+These entries MUST list the following information to be useful:
+* protocol-specific-variable: for example, an SNMP OID, XML/PDC data, ...
+* NUT variable name: the NUT data that will receive and store the protocol-specific-variable value
+    *   Reference: NUT command and variable naming scheme
+        *        [Formatted version](http://www.networkupstools.org/docs/developer-guide.chunked/apa.html)
+        *        [Plain text version](https://github.com/networkupstools/nut/blob/master/docs/nut-names.txt)
+    *   Note: in case there is no suitable variable in NUT namespace, an RFC must be issued to the NUT project to propose a new variable and get an approval.
+* flags: information related to the type of data, so that the NUT driver knows how to process it. It can be
+    *   a variable (value only),
+    *   a command (stop an outlet, launch battery test, ...)
+    *   or a setting (change a parameter in the device)
+* Data value lookup information: a reference to the below presented [value lookup structure](#value_lookup_structure), to transform the protocol-specific-variable value into NUT standard compliant ones.
+
+### General format specification
+
+
+|Field|Details|Comments|Allowed values|Example value|
+|:-----------|:------------|:------------|:------------|:------------|
+|_*NUTVariable*_|NUT variable name||String value.|device.model|
+|*_ProtocolVariable_*|Protocol variable name||String value.|Protocol dependent:<br>* SNMP: .1.3.6.1.4.1.17373.3.1.1.0"<br>* XML: "System.Description"<br>* HID: N/A in its current form|
+|_*NUTFlags*_|NUT general data flags (used by *dstate_setflags*())|Relates to [nut/include/extstate.h](https://github.com/networkupstools/nut/blob/master/include/extstate.h#L16)<br>#define ST_FLAG_RW               0x0001<br>#define ST_FLAG_STRING        0x0002<br>#define ST_FLAG_IMMUTABLE  0x0004<br>Extended (FFE: For Future Extension)|String value.<br>Data type related:<br><br>* _*Integer* _(default if nothing specified),<br>* _*String*_,<br>* _*Float*_<br>Data access related:<br><br>* _*ReadOnly* _(default if nothing specified),<br>* _*ReadWrite*_<br>* _*Immutable*_<br>* _*Sensitive* _(value published as ****,<br>apart if user logged with right privileges ; FFE)|"String, ReadWrite"|
+|_*NUTVariableLength*_|NUT general data length (used by *dstate_setaux*())<br>i.e. maximum length of the string|NUT checks for max. 256 chars for ST_FLAG_STRING|Integer value|32|
+|_*DriverFlags*_|Drivers specific flags|Usefulness needs to be asserted WRT_*NUT_variable_flags*_<br>*FIXME: Consider merging both to simplify*{color}|String value.|Static|
+|*_DefaultValue_*|Default value if the data can't be retrieved|If DefaultValue is present, and the data can't be retrieved,<br>the data will still be published by NUT.<br>Otherwise, if omitted, the data will not be published.|String value.|"Eaton Powerware ePDU Monitored"|
+|_*ValueLookup*_|A named reference to the value lookup structure||String value.<br>Can be:<br><br>* _*NULL* (*empty*), i.e. not specified<br>* an existing callback function, either:<br>** in the driver (built-in),<br>** in the extension library,<br>** as inlined-code (embedded script)||
+
+### JSON format specification
+
+    "<NUT variable>" : {
+      "ProtocolVariable" : "...",
+      "NUTFlags" : "...",
+      "NUTVariableLength" : "...",
+      "DriverFlags" : "...",
+      "DefaultValue" : "...",
+      "ValueLookup" : "..."
+    }
+
+### Example (SNMP)
+
+    "device.model" : {
+      "ProtocolVariable" : ".1.3.6.1.4.1.17373.3.1.1.0",
+      "NUTFlags" : "ST_FLAG_STRING",
+      "NUTVariableLength" : "32",
+      "DriverFlags" :  [ "SU_FLAGS_STATIC", "SU_FLAGS_ABSENT", "SU_FLAGS_OK"],
+      "DefaultValue" : "Eaton Powerware ePDU Monitored",
+      "ValueLookup" : { "..." }
+    }

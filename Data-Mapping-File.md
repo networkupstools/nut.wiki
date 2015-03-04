@@ -169,3 +169,154 @@ These entries MUST list the following information to be useful:
       "DefaultValue" : "Eaton Powerware ePDU Monitored",
       "ValueLookup" : { "..." }
     }
+
+## <a name="value_lookup_structure"></a>Value lookup structure
+
+### General considerations
+
+These data structure are used to process values from the protocol to NUT, and vice-versa.
+
+Beside from simple 1:1 value mapping, we can have to:
+
+* post-process data, to adapt the published value,
+* condition data publication depending on other variables, such as:
+    * the device.model, or any other NUT data obtained using dstate_getinfo()
+    * multiple mapping entries. If already published, don't override for example.
+* ...
+
+In details:
+
+* Data values lookup structure in snmp-ups are basically simple key-pairs,
+* JSON format would be suitable,
+* However, snmp-ups is still a G1 generic driver. Value lookup structure is still a simple keypair.
+* The data values lookup structure in usbhid-ups (generic driver G2), called  info_lkp_t is more complete, with back-and-forth conversion callbacks:
+
+    const long hid_value; /* HID value */<br>
+    const char *nut_value; /* NUT value */<br>
+    const char *(*fun)(double hid_value); /* optional HID to NUT mapping */<br>
+    double (*nuf)(const char *nut_value); /* optional NUT to HID mapping */<br>
+
+* The lookup structure MUST have the same kind of mapping
+    * protocol-value
+    * nut-value
+    * conversion function from protocol-value to nut-value: to transform the value from the protocol to NUT (i.e. when reading / acquiring data)
+    * conversion function from nut-value to protocol-value: to transform the value from NUT to the protocol (i.e. when sending setting or command to the device)
+
+#### <a name="extlib_inlinedscript"></a>On the conversion functions, extension libraries and Inlined-code
+
+Conversion functions (or callbacks) are functions to process data, or condition (I.e. conditional processing / publication of data) it or whatever, that are stored in the DMF (either directly or indirectly, see below for details).
+There are several ways to address this point:
+* Use built-in functions, that are available in the driver binary code
+* Provide ways to add additional code, part of the Data Mapping Files, through
+    * Inlined-scripting.
+        *  Mention
+            * the function (callback) name
+            * the language interpreter (bash, perl, python)
+            * the code snippet
+        *  pros is that it's simple for users
+        *  cons is that it's not as fast nor efficient as native code (either from driver or extension libraries)
+    * Extension libraries (.so...)
+        *  mention a lib name / path that implements the function
+        *  pros: fasts / efficient, cons: requires coding and compilation
+    * there are then lua and alike
+    * and we can still not limit and provide choices...
+
+### General format specification
+
+|Field|Details|
+|:-----------|:------------|
+|_*ProtocolValue*_|Protocol specific (raw) value|
+|*_NUTValue_*|NUT specific (transformed) value|
+|*_ProtocolConversionFunction_*|aka _*fun*_, a callback function to provide advanced value processing from the protocol to NUT|
+|*_NUTConversionFunction_* |aka _*nuf*_, a callback function to provide advanced value processing from NUT to the protocol|
+
+Examples don't exist currently for snmp-ups (due to generic drivers G1 limitation).
+For an advanced example using the 4 fields, check Eaton ECO mode feature in usbhid-ups:
+
+* context
+    * this feature allows to enable master / slave ECO mode on specific models.
+    * It limits standard yes/no info publication to device.model = Protection Station, Ellipse Eco and 3S (US 750 and AUS 700 only!), and enable special RW flag used in hid_info_t entries
+* pegasus_yes_no_info
+* fun / nuf declarations
+* Data mapping entry
+
+### JSON format specification
+
+    "<value lookup structure name>" : {
+      "ProtocolValue" : "...",
+      "NUTValue" : "...",
+      "ProtocolConversionFunction" : "...",
+      "NUTConversionFunction" : "..."
+    }
+
+#### Example (SNMP)
+
+
+***
+Do we actually need named fields, or positional is enough?<br>
+I.e:<br>
+ { "ProtocolValue" : 0,<br>
+   "NUTValue" : "off" },<br>
+Vs<br>
+ { 0, "off" },<br>
+ or { 0, "off", <fun>, <nuf> },<br>
+I know that, with named fields, we can omit any specific (like the 1rst two), and still have the last two.<br>
+However, the general case is the 2 firsts...<br>
+***
+
+## Complete example
+
+
+	{
+	"Name" : "Eaton (Aphel) Genesis II MIB (monitored ePDU)",
+	"Version" : "0.46",
+	"Description" : "Definitions to monitor Eaton and Aphel ePDUs using Genesis II SNMP MIB",
+	"Author" : ["Arnaud Quette <arnaud.quette@gmail.com>", "Arnaud Quette <ArnaudQuette@Eaton.com>"],
+	"License" : "GNU GPL v2+",
+	 
+	"sysObjectID" : ".1.3.6.1.4.1.17373"
+	}
+	{
+	 // Includes RO / RW variables
+	 "Variables" : [
+		"device.mfr" : {
+		  // "Protocol_variable" : "...", // Omitted, hard coded data
+		  "NUT_variable_flags" : "ST_FLAG_STRING",
+		  "NUT_variable_length" : "...",
+		  "Driver_flags" : [ "DRV_FLAGS_STATIC", "DRV_FLAGS_ABSENT" ],
+		  "Default_value" : "EATON"
+		},
+		"device.type" : {
+		  // "Protocol_variable" : "...", // Omitted, hard coded data
+		  "NUT_variable_flags" : "ST_FLAG_STRING",
+		  "NUT_variable_length" : "3",
+		  "Driver_flags" : [ "DRV_FLAGS_STATIC", "DRV_FLAGS_ABSENT" ],
+		  "Default_value" : "pdu"
+		},
+	   "outlet.%i.status" { // "%i" may better be explicit, i.e. $OutletNumber, may need scoping like ${OutletNumber}
+		  "Protocol_variable" : ".1.3.6.1.4.1.534.6.6.7.6.6.1.2.0.%i",
+		  "NUT_variable_flags" : [ "ST_FLAG_STRING" ],
+		  "NUT_variable_length" : "5",
+		  "Driver_flags" : [ "DRV_FLAGS_OUTLET" ], // For the driver to address "%i" or similar
+		  "ValueLookup" : "marlin_outlet_status_info"
+	   }
+	   ...
+	 ]
+	}
+	{
+	 // Commands
+	 "Commands" : [
+	   ...
+	 ]
+	}
+	{
+	 "ValueLookup" : [
+		"marlin_outlet_status_info" : {
+		  { 0, "off" },
+		  { 1, "on" },
+		  { 2, "pendingOff" }, // transitional status
+		  { 3, "pendingOn" },  // transitional status
+		  { 0, NULL }          // FIXME: is the termination element needed here? Don't think so!!!
+	   }
+	 ]
+	}

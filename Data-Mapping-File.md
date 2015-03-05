@@ -375,3 +375,17 @@ Such implementation already exist:
 ### Mapping table between DMF and mib2nut_info_t
 
 This will be used to create the SNMP manifest file (**snmp_manifest.dmf**)
+
+|DMF field|mib2nut_info_t|Comments|
+|:-----------|------------|------------|
+|global->Identifier|mib_name|Identifier of the DMF|
+|global->Version|mib_version|Version of the DMF|
+|NULL|oid_pwr_status|To be discarded|
+|DMF entry->device.model|oid_auto_check|Secondary matching data|
+|...|snmp_info|Pointer to the loaded DMF structure|
+|global->sysObjectID|sysOID|Primary matching data|
+|NULL|alarms_info|To be discarded|
+|global->Protocol|N/A|Implicit, through generating structures for snmp-ups driver|
+
+### Mapping table between DMF and snmp_info_t
+

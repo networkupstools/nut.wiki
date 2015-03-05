@@ -3,7 +3,7 @@ Tracker: [ Add support for external Data Mapping File #182 ](https://github.com/
 # Introduction
 
 NUT generic drivers (SNMP, XML/PDC, USB/HID, and upcoming Modbus) hold hard-coded textual data that map NUT variables to the native protocols ones.
-As an example, each interesting SNMP OID (data) as an entry (line) in the snmp-ups driver, or more precisely in a subdriver implementation file (such as eaton-mib for Eaton ePDUs G1 and G2 declarations) that instructs the driver how to retrieve and process this data.
+As an example, each interesting SNMP OID (data) has an entry (line) in the snmp-ups driver, or more precisely in a subdriver implementation file (such as eaton-mib for Eaton ePDUs G1 and G2 declarations) that instructs the driver how to retrieve and process this data.
 
 `{ "device.model", ST_FLAG_STRING, SU_INFOSIZE, ".1.3.6.1.4.1.534.6.6.7.1.2.1.2.0", "Eaton Powerware ePDU", SU_FLAG_STATIC | SU_FLAG_OK, NULL, NULL },`
 
@@ -30,8 +30,8 @@ It takes into account the various comments, along with REQs and EXs requirements
 
 *   Provided examples are based on [eaton-mib](https://github.com/networkupstools/nut/blob/master/drivers/eaton-mib.c) (Eaton ePDUs G1 and G2 declarations for snmp-ups),
 *   The selected implementation format is JSON, for its flexibility and extensibility.
-    Moreover, it's aligned with the state-of-the-art, and permit a wide consolidation of requirements.
-    Other considered format were [TOML](https://github.com/toml-lang/toml)and NUT historic INI style.
+    Moreover, it's aligned with the state-of-the-art, and permits a wide consolidation of requirements.
+    Other considered formats were [TOML](https://github.com/toml-lang/toml) and NUT historic INI style.
 
 ## Notes on the scope of DMF
 
@@ -54,7 +54,7 @@ Moreover, some additional inputs and requirements were considered (Eaton EX (ext
 ## Global section
 
 The global section provides generic information on the Data Mapping File, and its applicability.
-It is partially equivalent to mib2nut_info_t for snmp-ups, and similar structures in other drivers.
+It is partially equivalent to "mib2nut_info_t" for "snmp-ups", and similar structures in other drivers.
 
 ### Generic entries (applicable to all drivers)
 
@@ -84,7 +84,7 @@ Note: these field(s) are optional!
 Other directives are under consideration, such as:
 
 *   **Replace**: instead of extending an existing DMF, we may want to replace it.
-    Rationale: instead of extending an existing DMF, shipped with NUT, we may want to fully override it.
+    Rationale: instead of extending an existing DMF shipped with NUT, we may want to fully override it.
     i.e. fully replace the provided DMF by another implementation. In this case, the Include directive would not be sufficient.
 
 ### Specific entries (applicable to specific drivers)
@@ -96,15 +96,15 @@ Depending on the protocol, different strategies are used.
 
 For SNMP, the discovery / DMF matching strategy is that:
 
-*     We try first to match the sysObjectID, when provided.
-*     If sysObjectID is not missing, we use the provided device.model entry to match the DMF.
-*     This requires a general manifest file that provides these information, as it is currently with mib2nut_info_t.<br>The creation of this manifest file requires a script that iterates over all DMFs, and automatically create this file using the DMF information.
+*     We try first to match the "sysObjectID", when provided.
+*     If "sysObjectID" is not missing, we use the provided "device.model" entry to match the DMF.
+*     This requires a general manifest file that provides these information, as it is currently with "mib2nut_info_t".<br>The creation of this manifest file requires a script that iterates over all DMFs, and automatically create this file using the DMF information.
 
 **Note:** all these fields are mandatory!
 
 |Field|Details|Example|
 |:-----------|:------------|:------------|
-|*sysObjectID*|systemObjectID, allowing to detect if the DMF is applicable to a target (or discovered device)<br>**Note:**This can also be a list of sysOIDs.|.1.3.6.1.4.1.17373 |
+|*sysObjectID*|systemObjectID, allowing to detect if the DMF is applicable to a target (or discovered device)<br>**Note:** This can also be a list of sysOIDs.|.1.3.6.1.4.1.17373 |
 
 #### XML/HTTP (XML/PDC) driver
 
@@ -131,7 +131,7 @@ These entries MUST list the following information to be useful:
         *        [Formatted version](http://www.networkupstools.org/docs/developer-guide.chunked/apa.html)
         *        [Plain text version](https://github.com/networkupstools/nut/blob/master/docs/nut-names.txt)
     *   Note: in case there is no suitable variable in NUT namespace, an RFC must be issued to the NUT project to propose a new variable and get an approval.
-* flags: information related to the type of data, so that the NUT driver knows how to process it. It can be
+* flags: information related to the type of data, so that the NUT driver knows how to process it. It can be:
     *   a variable (value only),
     *   a command (stop an outlet, launch battery test, ...)
     *   or a setting (change a parameter in the device)
@@ -176,22 +176,22 @@ These entries MUST list the following information to be useful:
 
 ### General considerations
 
-These data structure are used to process values from the protocol to NUT, and vice-versa.
+These data structures are used to process values from the protocol to NUT, and vice-versa.
 
 Beside from simple 1:1 value mapping, we can have to:
 
 * post-process data, to adapt the published value,
 * condition data publication depending on other variables, such as:
-    * the device.model, or any other NUT data obtained using dstate_getinfo()
+    * the "device.model", or any other NUT data obtained using "dstate_getinfo()"
     * multiple mapping entries. If already published, don't override for example.
 * ...
 
 In details:
 
-* Data values lookup structure in snmp-ups are basically simple key-pairs,
+* Data values lookup structure in "snmp-ups" are basically simple key-value pairs,
 * JSON format would be suitable,
-* However, snmp-ups is still a G1 generic driver. Value lookup structure is still a simple keypair.
-* The data values lookup structure in usbhid-ups (generic driver G2), called  info_lkp_t is more complete, with back-and-forth conversion callbacks:
+* However, "snmp-ups" is still a G1 generic driver. Value lookup structure is still a simple keypair.
+* The data values lookup structure in "usbhid-ups" (generic driver G2), called "info_lkp_t" is more complete, with back-and-forth conversion callbacks:
 
     const long hid_value; /* HID value */<br>
     const char *nut_value; /* NUT value */<br>
@@ -206,10 +206,10 @@ In details:
 
 #### <a name="extlib_inlinedscript"></a>On the conversion functions, extension libraries and Inlined-code
 
-Conversion functions (or callbacks) are functions to process data, or condition (I.e. conditional processing / publication of data) it or whatever, that are stored in the DMF (either directly or indirectly, see below for details).
+Conversion functions (or callbacks) are functions to process data, or condition it (i.e. conditional processing / publication of data) or whatever, that are stored in the DMF (either directly or indirectly, see below for details).
 There are several ways to address this point:
 * Use built-in functions, that are available in the driver binary code
-* Provide ways to add additional code, part of the Data Mapping Files, through
+* Provide ways to add additional code, part of the Data Mapping Files, through:
     * Inlined-scripting.
         *  Mention
             * the function (callback) name
@@ -232,12 +232,12 @@ There are several ways to address this point:
 |*_ProtocolConversionFunction_*|aka _*fun*_, a callback function to provide advanced value processing from the protocol to NUT|
 |*_NUTConversionFunction_* |aka _*nuf*_, a callback function to provide advanced value processing from NUT to the protocol|
 
-Examples don't exist currently for snmp-ups (due to generic drivers G1 limitation).
-For an advanced example using the 4 fields, check Eaton ECO mode feature in usbhid-ups:
+Examples don't exist currently for "snmp-ups" (due to generic drivers G1 limitation).
+For an advanced example using the 4 fields, check Eaton ECO mode feature in "usbhid-ups":
 
 * context
     * this feature allows to enable master / slave ECO mode on specific models.
-    * It limits standard yes/no info publication to device.model = Protection Station, Ellipse Eco and 3S (US 750 and AUS 700 only!), and enable special RW flag used in hid_info_t entries
+    * It limits standard "yes/no" info publication to "device.model" = Protection Station, Ellipse Eco and 3S (US 750 and AUS 700 only!), and enable special RW flag used in "hid_info_t" entries
 * pegasus_yes_no_info
 * fun / nuf declarations
 * Data mapping entry
@@ -255,19 +255,20 @@ For an advanced example using the 4 fields, check Eaton ECO mode feature in usbh
 
 
 ***
-Do we actually need named fields, or positional is enough?<br>
+Do we actually need named fields, or positional tuple is enough?<br>
 I.e:<br>
  { "ProtocolValue" : 0,<br>
    "NUTValue" : "off" },<br>
-Vs<br>
- { 0, "off" },<br>
- or { 0, "off", <fun>, <nuf> },<br>
-I know that, with named fields, we can omit any specific (like the 1rst two), and still have the last two.<br>
+vs.<br>
+ [ 0, "off" ],<br>
+ or [ 0, "off", <fun>, <nuf> ],<br>
+I know that, with named fields, we can omit any specific (like the first two), and still have the last two.<br>
 However, the general case is the 2 firsts...<br>
 ***
 
 ## Complete example
 
+**Note:** The markup below is at the moment not syntactically correct JSON, since comments are used and objects are not comma-separated, and tuples may seem like objects; this is currently rather a bunch of snippets with different items that need to be in a DMF file to help illustrate the subject.
 
 	{
 	"Name" : "Eaton (Aphel) Genesis II MIB (monitored ePDU)",
@@ -328,7 +329,7 @@ However, the general case is the 2 firsts...<br>
 ### General considerations
 #### On the hard-coded mapping structures conversion to DMF
 
-Some of the current hard-coded mapping structure are still using lot of #define.
+Some of the current hard-coded mapping structure are still using lot of "#define".
 This will make the conversion process harder, and was already tracked as [NUT Github #153: Simplify the current SNMP data mapping](https://github.com/networkupstools/nut/issues/153)
 
 #### On the selection of a JSON library
@@ -347,14 +348,14 @@ This library MUST be:
 
 These will need to test for the JSON library availability.
 In case these are not available, an error should be notified and the configure process will disable the build of generic drivers.
-Question: do we still want to have a minimal implementation? For example, IETF (RFC-1628) MIB for snmp-ups available hard-coded...
+Question: do we still want to have a minimal implementation? For example, keep an IETF (RFC-1628) MIB for "snmp-ups" available hard-coded...
 
 ### SNMP Manifest file and generation script
 
 As presented in [SNMP discovery / DMF matching strategy](#snmp_sysObjectID) above, an SNMP manifest file will be needed!
 
-This SNMP manifest file is a compilation of the information needed by the snmp-ups driver and nut-scanner, to match the right DMF for a specific device.
-Otherwise, snmp-ups MIB autodetection (and also nut-scanner) would first have to go through all DMFs prior to actually starting autodetection of which MIB DMF is to be used (too time consuming).
+This SNMP manifest file is a compilation of the information needed by the "snmp-ups" driver and "nut-scanner", to match the right DMF for a specific device.
+Otherwise, "snmp-ups" MIB autodetection (and also "nut-scanner") would first have to go through all DMFs prior to actually starting autodetection of which MIB DMF is to be used (too time consuming).
 A tool (**gen_dmf_manifest script**) that automatically extracts sysOIDs from DMF, and build this manifest, will be needed.
 
     mib2nut_info_t    aphel_genesisII = { "aphel_genesisII", EATON_APHEL_MIB_VERSION, "", APHEL1_OID_MODEL_NAME, eaton_aphel_genesisII_mib, APHEL1_SYSOID };

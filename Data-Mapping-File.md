@@ -387,5 +387,17 @@ This will be used to create the SNMP manifest file (**snmp_manifest.dmf**)
 |NULL|alarms_info|To be discarded|
 |global->Protocol|N/A|Implicit, through generating structures for snmp-ups driver|
 
+Reference: https://github.com/networkupstools/nut/blob/eaton-epdus/drivers/snmp-ups.h#L112
+
 ### Mapping table between DMF and snmp_info_t
+
+|DMF field|oid2info field|Comments|
+|:-----------|------------|------------|
+|_value lookup structure name_|info_lkp_t _name_||
+|ProtocolValue|oid_value|OID value|
+|NUTValue|info_value|INFO_* value|
+|ProtocolConversionFunction|N/A|Doesn't exist yet for snmp-ups|
+|NUTConversionFunction|N/A|Doesn't exist yet for snmp-ups|
+
+Reference:https://github.com/networkupstools/nut/blob/eaton-epdus/drivers/snmp-ups.h#L102
 

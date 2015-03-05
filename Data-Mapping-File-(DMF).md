@@ -97,7 +97,7 @@ Depending on the protocol, different strategies are used.
 For SNMP, the discovery / DMF matching strategy is that:
 
 *     We try first to match the "sysObjectID", when provided.
-*     If "sysObjectID" is not missing, we use the provided "device.model" entry to match the DMF.
+*     If "sysObjectID" is missing, we use the provided "device.model" entry to match the DMF.
 *     This requires a general manifest file that provides these information, as it is currently with "mib2nut_info_t".<br>The creation of this manifest file requires a script that iterates over all DMFs, and automatically create this file using the DMF information.
 
 **Note:** all these fields are mandatory!

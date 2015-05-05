@@ -2,6 +2,9 @@ Tracker: [ Add support for external Data Mapping File #182 ](https://github.com/
 
 Version: v0.9
 
+# Revision history
+v0.9: Initial proposal
+
 # Introduction
 
 NUT generic drivers (SNMP, XML/PDC, USB/HID, and upcoming Modbus) hold hard-coded textual data that map NUT variables to the native protocols ones.

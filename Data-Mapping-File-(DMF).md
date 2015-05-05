@@ -1,6 +1,6 @@
 Tracker: [ Add support for external Data Mapping File #182 ](https://github.com/networkupstools/nut/issues/182)
 
-Version: v1
+Version: v0.9
 
 # Introduction
 

@@ -1,7 +1,6 @@
 =====================================================
  Network UPS Tools (NUT) on Mac OS X (10.4.10)
 =====================================================
-:Info: See <http://www.networkupstools.org/doc/> for html version.
 :Author: poushag
 :Date: $Date: 2007-07-01 $
 :Revision: $Revision: 01 $
@@ -9,7 +8,7 @@
 
 Motivation
 =================
-I have more than one computer powered by my old serial cable UPS.  I wanted to try to have a safe shutdown of all systems with the Mac as master (polling the UPS) and others as slaves (polling the Mac).  See "Advanced configuration" graphic on <http://www.networkupstools.org/features/> for diagram.
+I have more than one computer powered by my old serial cable UPS.  I wanted to try to have a safe shutdown of all systems with the Mac as master (polling the UPS) and others as slaves (polling the Mac).  See "Advanced configuration" graphic on http://www.networkupstools.org/docs/user-manual.chunked/ar01s06.html#DataRoom for diagram.
 
 It wasn't too difficult but the nuggets needed to figure it out were scattered around the net a bit and obfuscated somewhat by other info.  So now that I have filtered out all the useless data and implemented NUT successfully, I wanted to share the methods in case others would like to do the same.
 
@@ -38,17 +37,7 @@ ups.conf contains settings specific to the UPS::
 		mfr = APC
 		model = BP1100
 
-The NUT hardware compatibility list at <http://www.networkupstools.org/compat/stable.html> has a table of supported hardware and each corresponding driver (and upstype if applicable) for entry in the ups.conf file.  As for the rest, it was just the same port info from above plus manufacturer and model number.  The user has complete freedom to name the UPS via the string between the brackets.  This name will be used to poll the UPS in combination with the hostname or IP address of the server.
-
-upsd.conf needed some tweaking to allow my client machines to monitor NUT::
-
-	ACL all 0.0.0.0/0
-	ACL subnet 192.168.1.0/24
-	ACL localhost 127.0.0.1/32
-
-	ACCEPT localhost
-	ACCEPT subnet
-	REJECT all
+The NUT hardware compatibility list at <http://www.networkupstools.org/stable-hcl.html> has a table of supported hardware and each corresponding driver (and upstype if applicable) for entry in the ups.conf file.  As for the rest, it was just the same port info from above plus manufacturer and model number.  The user has complete freedom to name the UPS via the string between the brackets.  This name will be used to poll the UPS in combination with the hostname or IP address of the server.
 
 upsd.users for OS X master (with password deleted of course)::
 

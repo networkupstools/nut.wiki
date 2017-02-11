@@ -8,7 +8,13 @@ Start by installing the packages.
 Edit the configuration file at _/etc/nut/hosts.conf_ and add the following line (replace _cyberpower1_ with the friendly name of your UPS). This step is part of the Apache instructions as well.  
 `MONITOR cyberpower1@localhost "CyberPower CP1500PFCLCD"`  
   
-Then, add the necessary location to your Nginx configuration file (this will obviously vary a bit for everyone).
+The HTML files that come from the _nut-cgi_ package have links to _/cgi-bin/nut/upsstats.cgi_ and _/cgi-bin/nut/upsset.cgi_. We need two locations:
+
+1. a location (named _/nut_) for the HTML files located in _/usr/share/nut/www_
+1. a location (named _/cgi-bin/_) for the CGI files located in the standard directory of _/usr/lib_  
+
+
+The location block looks like this.
 
     server {                                                                                                                                                                                  
     ...
@@ -37,6 +43,5 @@ Change ownership of the CGI files and start/restart the necessary services.
   
 Then, visit your stats page at http://192.168.1.10/nut  
   
-If you want to visit the settings/admin page, you will need to edit the configuration file at _/etc/nut/upsset.conf_ and uncomment the line below.  
+If you want to visit the settings/admin page, you will need to edit the configuration file at _/etc/nut/upsset.conf_ and uncomment the line below. This step is part of the Apache instructions as well.  
 `###I_HAVE_SECURED_MY_CGI_DIRECTORY`  
-You can then login with the admin username/password you setup.

@@ -41,7 +41,11 @@ Change ownership of the CGI files and start/restart the necessary services.
     sudo systemctl restart fcgiwrap.socket
     sudo systemctl restart nginx
   
-Then, visit your stats page at http://192.168.1.10/nut  
+Then, visit your stats page at _http://your_IP/nut_
+![](https://loganmarchione.com/wp-content/uploads/2017/02/20170209_005.png)
+![](https://loganmarchione.com/wp-content/uploads/2017/02/20170209_006.png)
   
 If you want to visit the settings/admin page, you will need to edit the configuration file at _/etc/nut/upsset.conf_ and uncomment the line below. This step is part of the Apache instructions as well.  
 `###I_HAVE_SECURED_MY_CGI_DIRECTORY`  
+  
+https://loganmarchione.com/2017/02/raspberry-pi-ups-monitor-with-nginx-web-monitoring/

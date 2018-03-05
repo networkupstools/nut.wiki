@@ -1,0 +1,45 @@
+Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubuntu][] archives, you may need to compile a newer version to test a specific patch. These instructions are intended to help you build a copy of NUT that will install over the official .debs, and use the same pathnames.
+
+[Debian]: https://packages.debian.org/search?searchon=names&keywords=nut-server
+[Ubuntu]: https://packages.ubuntu.com/search?keywords=nut-server&searchon=names&exact=1&suite=all&section=all
+
+1. make sure you have uncommented "deb-src" lines to match the "deb" lines in /etc/apt/sources*
+2. run `sudo apt-get update` if you had to change any sources
+3. run `sudo apt-get build-dep nut`
+4. optional: remove `asciidoc` (or install the build-deps manually, and omit asciidoc) to save a bit of build time
+5. run `sudo apt-get -y install git` if you do not already have Git installed
+6. clone the source to your working directory: `git clone https://github.com/networkupstools/nut.git`
+7. run this mega-command:
+```
+./configure --includedir=/usr/include --mandir=/usr/share/man
+--infodir=/usr/share/info --sysconfdir=/etc/nut --localstatedir=/var
+--libexecdir=/usr/lib/nut --srcdir=. --enable-maintainer-mode 
+--disable-silent-rules --libdir=/usr/lib/`gcc -print-multiarch`
+--with-ssl --with-nss --with-cgi --with-dev --enable-static
+--with-statepath=/var/run/nut --with-altpidpath=/var/run/nut
+--with-drvpath=/lib/nut --with-cgipath=/usr/lib/cgi-bin/nut
+--with-htmlpath=/usr/share/nut/www --with-pidpath=/var/run/nut
+--datadir=/usr/share/nut --with-pkgconfig-dir=/usr/lib/`gcc -print-multiarch`/pkgconfig
+--with-user=nut --with-group=nut --with-udev-dir=/lib/udev
+--with-systemdsystemunitdir=/lib/systemd/system
+```
+8. run `make`
+9. You can either run the binaries from the source tree, or run `sudo make install` to overwrite the contents of the NUT .deb files
+
+Reinstalling the .deb files should revert most of the changes, although newly-added NUT drivers may be left behind in `/lib/nut`.
+
+## Debian, Ubuntu and derivatives
+
+### i386 (32-bit)
+
+`gcc -print-multiarch` should return `i386-linux-gnu`
+
+### x86_64 (64-bit)
+
+`gcc -print-multiarch` should return `x86_64-linux-gnu`
+
+## Raspbian
+
+### ARMv7 (32-bit)
+
+`gcc -print-multiarch` should return `arm-linux-gnueabihf`

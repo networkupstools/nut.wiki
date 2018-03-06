@@ -9,7 +9,8 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 4. optional: remove `asciidoc` (or install the build-deps manually, and omit asciidoc) to save a bit of build time
 5. run `sudo apt-get -y install git` if you do not already have Git installed
 6. clone the source to your working directory: `git clone https://github.com/networkupstools/nut.git`
-7. run this mega-command:
+7. `cd nut` and run `./autogen.sh`
+8. run this mega-command:
 ```
 ./configure --includedir=/usr/include --mandir=/usr/share/man
 --infodir=/usr/share/info --sysconfdir=/etc/nut --localstatedir=/var

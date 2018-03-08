@@ -12,16 +12,16 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 7. `cd nut` and run `./autogen.sh`
 8. run this mega-command:
 ```
-./configure --includedir=/usr/include --mandir=/usr/share/man
---infodir=/usr/share/info --sysconfdir=/etc/nut --localstatedir=/var
---libexecdir=/usr/lib/nut --srcdir=. --enable-maintainer-mode 
---disable-silent-rules --libdir=/usr/lib/`gcc -print-multiarch`
---with-ssl --with-nss --with-cgi --with-dev --enable-static
---with-statepath=/var/run/nut --with-altpidpath=/var/run/nut
---with-drvpath=/lib/nut --with-cgipath=/usr/lib/cgi-bin/nut
---with-htmlpath=/usr/share/nut/www --with-pidpath=/var/run/nut
---datadir=/usr/share/nut --with-pkgconfig-dir=/usr/lib/`gcc -print-multiarch`/pkgconfig
---with-user=nut --with-group=nut --with-udev-dir=/lib/udev
+./configure --includedir=/usr/include --mandir=/usr/share/man \
+--infodir=/usr/share/info --sysconfdir=/etc/nut --localstatedir=/var \
+--libexecdir=/usr/lib/nut --srcdir=. --enable-maintainer-mode \
+--disable-silent-rules --libdir=/usr/lib/`gcc -print-multiarch` \
+--with-ssl --with-nss --with-cgi --with-dev --enable-static \
+--with-statepath=/var/run/nut --with-altpidpath=/var/run/nut \
+--with-drvpath=/lib/nut --with-cgipath=/usr/lib/cgi-bin/nut \
+--with-htmlpath=/usr/share/nut/www --with-pidpath=/var/run/nut \
+--datadir=/usr/share/nut --with-pkgconfig-dir=/usr/lib/`gcc -print-multiarch`/pkgconfig \
+--with-user=nut --with-group=nut --with-udev-dir=/lib/udev \
 --with-systemdsystemunitdir=/lib/systemd/system
 ```
 8. run `make`

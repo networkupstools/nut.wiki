@@ -1,4 +1,4 @@
-Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubuntu][] archives, you may need to compile a newer version to test a specific patch. These instructions are intended to help you build a copy of NUT that will install over the official .debs, and use the same pathnames.
+Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubuntu][] archives, you may need to compile a newer version of a driver to test a specific patch. These instructions are intended to help you build a copy of NUT that will partially install over the official .debs, and use the same pathnames.
 
 [Debian]: https://packages.debian.org/search?searchon=names&keywords=nut-server
 [Ubuntu]: https://packages.ubuntu.com/search?keywords=nut-server&searchon=names&exact=1&suite=all&section=all
@@ -25,7 +25,7 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 --with-systemdsystemunitdir=/lib/systemd/system
 ```
 8. run `make`
-9. You can either run the binaries from the source tree, or run `sudo make install` to overwrite the contents of the NUT .deb files
+9. You can either run the binaries from the source tree, or run `sudo make install` from the `drivers` directory to partially overwrite the contents of the NUT .deb files
 
 Reinstalling the .deb files should revert most of the changes, although newly-added NUT drivers may be left behind in `/lib/nut`.
 

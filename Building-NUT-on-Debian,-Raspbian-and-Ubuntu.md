@@ -25,9 +25,11 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 --with-systemdsystemunitdir=/lib/systemd/system
 ```
 8. run `make`
-9. You can either run the binaries from the source tree, or run `sudo make install` from the `drivers` directory to partially overwrite the contents of the NUT .deb files
+9. You can either run the drivers from the source tree, or run `sudo make install` from the `drivers` directory to partially overwrite the contents of the NUT .deb files.
 
-Reinstalling the .deb files should revert most of the changes, although newly-added NUT drivers may be left behind in `/lib/nut`.
+Installing everything this way may not be the best plan: the NUT systemd files are not necessarily the same as the Debian/Ubuntu ones. However, by configuring the same pathnames and then installing the drivers, the new drivers should be able to be launched by the existing .deb init/systemd scripts.
+
+Reinstalling the .deb files should revert most of the changes, although newly-added NUT drivers will be left behind in `/lib/nut`.
 
 ## Debian, Ubuntu and derivatives
 

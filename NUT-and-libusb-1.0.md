@@ -1,16 +1,7 @@
-The master branch at the moment does not support libusb-1.0, only libusb-0.1 and there are some known connectivity stability bugs associated with that older library and its architecture.
+As part of changes between NUT releases 2.7.4 and 2.8.0, master branch included support for libusb-1.0 in addition to libusb-0.1 (discussed and merged in issue #300). There still are some known connectivity stability issues, some were roughly associated with the older library and its architecture so a rebuild of NUT against the newer library can help. In some reports, that did not help either.
 
-Currently there is a long-pending competition of several implementations, neither of which were merged yet since respective change authors did not consider their work perfect enough:
+Generally it seems like many USB chip makers cut corners and do not support everything required by protocol standards, so no reason to expect their hardware to be stable either. Using bogus vendor and product IDs can also indicate a cheap make, beside making it hard to identify a device and suitable protocol, but some big-name devices were also reported.
 
-* https://github.com/networkupstools/nut/issues/300
+Still, in some reports the issue was resolved by changing the USB cabling (aging connectors, lack of noise protection...) so do give that a try.
 
-* https://github.com/networkupstools/nut/tree/libusb-1.0
-
-* https://github.com/networkupstools/nut/tree/libusb-1.0%2B0.1
-
-* https://github.com/networkupstools/nut/tree/libusb-compat-1.0
-
-I believe you should pick whichever works for you (please report on those which do not work and how, if any), sync with current master should be possible for all of them.
-
-Hope this helps,
-Jim Klimov
+Finally, if your OS includes features to manage USB devices and then hand off to practical daemons, such as upower, ugen, udev... - check that part of the setup to make sure that it does not "kidnap" the device (active connection, device node FS rights and ownership, etc) but instead does set it up for NUT run-time user to use. This may be more of a concern on systems where NUT was not delivered by distro packaging integrated with features of the OS, but built from source and copied into the system "ad hoc".

@@ -10,7 +10,7 @@ NOTE: Please keep in sync with `docs/download.txt` over time
 - link:https://repology.org/project/nut/versions[Repology report on NUT] lists 745 entries about NUT, as of this writing
 
 - Linux:
-    * link:https://github.com/42ity/nut/tree/FTY/obs[42ITy.org packaging recipes]
+    * link:https://github.com/42ity/nut/tree/FTY/obs[42ITy.org packaging recipes for Debian-based releases]
     * link:https://salsa.debian.org/debian/nut/[Debian Salsa recipes] and link:http://packages.debian.org/nut[Debian packages]
     * link:http://packages.ubuntu.com/nut[Ubuntu packages]
     * link:https://src.fedoraproject.org/rpms/nut/tree/rawhide[Fedora Rawhide recipes] and link:https://src.fedoraproject.org/rpms/nut[Red Hat / Fedora packages]

@@ -7,16 +7,16 @@ We also hope that it would let the distributions and the Network UPS Tools proje
 NOTE: Please keep in sync with `docs/download.txt` over time
 
 - link:https://github.com/networkupstools/nut/[Main GitHub repository for NUT sources]
+- link:https://repology.org/project/nut/versions[Repology report on NUT] lists 745 entries about NUT, as of this writing
 
 - Linux:
     * link:https://github.com/42ity/nut/tree/FTY/obs[42ITy.org packaging recipes]
     * link:https://salsa.debian.org/debian/nut/[Debian Salsa recipes] and link:http://packages.debian.org/nut[Debian packages]
     * link:http://packages.ubuntu.com/nut[Ubuntu packages]
     * link:https://src.fedoraproject.org/rpms/nut/tree/rawhide[Fedora Rawhide recipes] and link:https://src.fedoraproject.org/rpms/nut[Red Hat / Fedora packages]
-    * link:https://aur.archlinux.org/packages/network-ups-tools-git[Arch Linux package info]
-    * link:http://packages.gentoo.org/package/sys-power/nut[Gentoo Linux]
-    * link:http://software.opensuse.org/package/nut[Novell SUSE / openSUSE]
-    * link:https://build.opensuse.org/search?search_text=nut[Numerous recipes on Open Build System (not just SUSE)]
+    * link:https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=network-ups-tools-git[Arch Linux recipe] and link:https://aur.archlinux.org/packages/network-ups-tools-git[Arch Linux package info]
+    * link:https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-power/nut[Gentoo Linux recipe] link:http://packages.gentoo.org/package/sys-power/nut[Gentoo Linux package info]
+    * link:https://build.opensuse.org/package/show/openSUSE%3AFactory/nut[Novell SUSE / openSUSE official package base recipe] and linke:https://build.opensuse.org/package/show/hardware/nut[Novell SUSE / openSUSE official package development recipe], link:http://software.opensuse.org/package/nut[Novell SUSE / openSUSE official package overview] and link:https://build.opensuse.org/search?search_text=nut[Numerous other recipes on Open Build System (not only by SUSE)]
     * link:https://github.com/openwrt/packages/tree/master/net/nut[OpenWRT recipes]
     * link:http://sotirov-bg.net/slackpack/search.cgi?q=nut[Slackware]
     * link:https://github.com/void-linux/void-packages/tree/master/srcpkgs/network-ups-tools[Void Linux recipes]

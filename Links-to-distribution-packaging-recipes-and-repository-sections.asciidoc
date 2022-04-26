@@ -12,7 +12,7 @@ NOTE: Please keep in sync with `docs/download.txt` over time
     * link:https://github.com/42ity/nut/tree/FTY/obs[42ITy.org packaging recipes]
     * link:https://salsa.debian.org/debian/nut/[Debian Salsa recipes] and link:http://packages.debian.org/nut[Debian packages]
     * link:http://packages.ubuntu.com/nut[Ubuntu packages]
-    * link:https://src.fedoraproject.org/rpms/nut/tree/rawhide[Fedora Rawhide recipes] and link:https://apps.fedoraproject.org/packages/nut[Red Hat / Fedora packages]
+    * link:https://src.fedoraproject.org/rpms/nut/tree/rawhide[Fedora Rawhide recipes] and link:https://src.fedoraproject.org/rpms/nut[Red Hat / Fedora packages]
     * link:https://aur.archlinux.org/packages/network-ups-tools-git[Arch Linux package info]
     * link:http://packages.gentoo.org/package/sys-power/nut[Gentoo Linux]
     * link:http://software.opensuse.org/package/nut[Novell SUSE / openSUSE]

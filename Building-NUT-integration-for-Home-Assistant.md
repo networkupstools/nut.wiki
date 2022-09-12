@@ -106,4 +106,8 @@ LABEL \
 
 You can likely update to the latest base image, I haven't gotten around to it yet and it's been working just fine. I haven't changed any other values or labels as I haven't published it anywhere. It should then show up as a local addon and you can build it. You may also need to change it obviously if you are using a different arch.
 
+Overall, you need to create a copy of the nut add-on in your addons folder then replace the `Dockerfile`. The add-on store should see it the n and you can build it from the store the same way you install a normal add-on.
+
+For further questions, check with HA project -- it has some decent docs on developing addons that should help.
+
 Later discussion in #590 suggested this example `Dockerfile` for the integration: https://github.com/networkupstools/nut/files/7525735/Dockerfile.txt

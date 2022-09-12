@@ -105,3 +105,5 @@ LABEL \
 ```
 
 You can likely update to the latest base image, I haven't gotten around to it yet and it's been working just fine. I haven't changed any other values or labels as I haven't published it anywhere. It should then show up as a local addon and you can build it. You may also need to change it obviously if you are using a different arch.
+
+Later discussion in #590 suggested this example `Dockerfile` for the integration: https://github.com/networkupstools/nut/files/7525735/Dockerfile.txt

@@ -1,0 +1,1 @@
+https://blog.tyk.nu/blog/going-nuts-using-a-ups-on-freebsd/ provides a good overview of NUT components (as of v2.7.4 release), and some smart tricks for shutdown and alerting setup on FreeBSD.

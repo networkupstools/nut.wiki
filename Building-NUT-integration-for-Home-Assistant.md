@@ -111,3 +111,5 @@ Overall, you need to create a copy of the nut add-on in your addons folder then 
 For further questions, check with HA project -- it has some decent docs on developing addons that should help.
 
 Later discussion in #590 suggested this example `Dockerfile` for the integration: https://github.com/networkupstools/nut/files/7525735/Dockerfile.txt
+
+Article https://telefoncek.si/2022/09/2022-09-21-priklop-ups-na-homeassistant/ (may need Google Translate) details HA setup to pass notifications about NUT events to the mobile app.

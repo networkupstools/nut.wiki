@@ -1,3 +1,9 @@
+Beside the approach detailed below, you may also want to look at:
+
+* https://github.com/balves42/docker-tools/blob/main/README.md
+
+
+
 _Originally posted by @DaftHonk at https://github.com/networkupstools/nut/issues/590#issuecomment-966777679_
 
 I built my own container for Home Assistant from NUT master branch.

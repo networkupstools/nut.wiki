@@ -1,1 +1,1 @@
-Certain additional packages and tools are needed to build against old distributions such as Solaris 8; see more details in https://github.com/networkupstools/nut/issues/1736
+Certain additional packages and tools are needed to build against old distributions such as Solaris 8, and they should get preferred in PATH or otherwise chosen for the build run; see more details in https://github.com/networkupstools/nut/issues/1736

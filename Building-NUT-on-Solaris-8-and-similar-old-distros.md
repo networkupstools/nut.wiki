@@ -1,0 +1,1 @@
+Certain additional packages and tools are needed to build against old distributions such as Solaris 8; see more details in https://github.com/networkupstools/nut/issues/1736

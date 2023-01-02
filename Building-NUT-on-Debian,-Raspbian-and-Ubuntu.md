@@ -12,7 +12,8 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 7. `cd nut` and run `./autogen.sh`
 8. run this mega-command:
 ```
-./configure --includedir=/usr/include --mandir=/usr/share/man \
+./configure --prefix=/usr \
+--includedir=/usr/include --mandir=/usr/share/man \
 --infodir=/usr/share/info --sysconfdir=/etc/nut --localstatedir=/var \
 --libexecdir=/usr/lib/nut --srcdir=. --enable-maintainer-mode \
 --disable-silent-rules --libdir=/usr/lib/`gcc -print-multiarch` \
@@ -25,11 +26,13 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 --with-systemdsystemunitdir=/lib/systemd/system
 ```
 8. run `make`
-9. You can either run the drivers from the source tree, or run `sudo make install` from the `drivers` directory to partially overwrite the contents of the NUT .deb files.
+9. You can either run the drivers from the source tree for quick tests (usually in "dump mode" to see what device data they recognize), or run `sudo make install` from the `drivers` directory to partially overwrite the contents of the NUT .deb files (if you had packages installed earlier).
 
-Installing everything this way may not be the best plan: the NUT systemd files are not necessarily the same as the Debian/Ubuntu ones. However, by configuring the same pathnames and then installing the drivers, the new drivers should be able to be launched by the existing .deb init/systemd scripts.
+You can also install *everything* (by `sudo make install` from base directory) this way, especially to take advantage of new tools and enhancements made since the packaged release, but it may not be the best plan: the NUT systemd files are not necessarily the same as the Debian/Ubuntu ones. However, by configuring the same pathnames and then installing the drivers, the new drivers should be able to be launched by the existing .deb init/systemd scripts.
 
-Reinstalling the .deb files should revert most of the changes, although newly-added NUT drivers will be left behind in `/lib/nut`.
+You may have to verify that locations such as `/var/run/nut` or `/var/state/ups` exist and are writable by `nut` user account, and that systemd units (NUT services, targets and paths) are enabled for auto-start. OS integration currently provided by NUT itself since 2.8.0 release includes a systemd-tmpfiles action which runs before starting the daemon units to create the properly-owned location for PID files, etc. and a `nut-driver-enumerator `(script and units) that take care of automatic enablement and registration of NUT units, including service instances for each driver based on content of `ups.conf` and its changes over time (so there is less of a role for direct `upsdrvctl` usage - note the new `upsdrvsvcctl` where needed).
+
+Reinstalling the .deb files should revert most of the changes, although newly-added NUT drivers (which did not exist in a packaged release) will be left behind in `/lib/nut`.
 
 ## Debian, Ubuntu and derivatives
 

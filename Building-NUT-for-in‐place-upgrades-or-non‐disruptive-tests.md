@@ -5,7 +5,7 @@ Since late 2022/early 2023 NUT codebase supports "in-place" builds which try the
 This optional mode is primarily intended for several use-cases:
 
 * Test recent GitHub "master" branch or proposed PR to see if it solves a practical problem for a particular user;
-* Replace an existing deployment, e.g. if OS-provided packages deliver obsolete code, to use newer NUT locally in "production mode".
+* Replace an existing deployment, e.g. if OS-provided packages deliver obsolete code, to use newer NUT locally in "production mode". (In such cases ideally get your distribution, NAS vendor, etc. to provide current NUT -- and benefit from a better integrated and tested product)
 
 Note that "just testing" often involves building the codebase and new drivers or tools in question, and running them right from the build workspace (without installing into the system and so risking an unpredictable-stability state). In case of testing new drivers, note you would need to stop the normally running instances to free up the communications resources (USB/serial ports, etc.), run the new driver in data-dump mode, and restart the normal systems operations. Such tests still benefit from matching the build configuration to what is already deployed, in order to request same configuration files and system access permissions (e.g. to device nodes for physical-media ports involved, and to read the production configuration files).
 

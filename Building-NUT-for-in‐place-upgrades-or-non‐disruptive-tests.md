@@ -47,7 +47,7 @@ An "in-place" *testing* build would probably go along the lines of:
 
 While `ci_build.sh inplace` can be a viable option for preparation of local builds, you may want to have precise control over `configure` options (e.g. choice of required drivers, or enabled documentation).
 
-A sound starting point would be to track down packaging recipes used by your distribution (e.g. RPM spec files, DEB "rules", etc.) to detail the same paths if you intend to replace those, and copy the parameters for `configure` script from there -- especially if your system is not currently running NUT v2.8.1 or newer (which embeds this information to facilitate in-place upgrade rebuilds).
+A sound starting point would be to track down packaging recipes used by your distribution (e.g. [RPM spec](https://src.fedoraproject.org/rpms/nut/blob/rawhide/f/nut.spec) or [DEB rules](https://salsa.debian.org/debian/nut/-/blob/debian/debian/rules) files, etc.) to detail the same paths if you intend to replace those, and copy the parameters for `configure` script from there -- especially if your system is not currently running NUT v2.8.1 or newer (which embeds this information to facilitate in-place upgrade rebuilds).
 
 Note that the primary focus of in-place automated configuration mode is about critical run-time options, such as OS user accounts, configuration location and state/PID paths, so it alone might not replace your driver binaries that the package would put into an obscure location like `/lib/nut`. It would however install init-scripts or systemd units that would refer to new locations specified by the current build, so such old binaries would just consume disk space but not run.
 

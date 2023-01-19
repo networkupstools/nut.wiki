@@ -61,7 +61,7 @@ This goes similar to usual build and install from Git:
 :; make -j 4 all check && sudo make install
 ````
 
-Note that `make install` does not currently handle all the nuances that packaging installation scripts would, such as customizing filesystem object ownership, daemon restarts, etc. => https://github.com/networkupstools/nut/issues/1298
+Note that `make install` does not currently handle all the nuances that packaging installation scripts would, such as customizing filesystem object ownership, daemon restarts, etc. or even creating locations like `/var/state/ups` and `/var/run/nut` as part of the `make` target (but e.g. the delivered `systemd-tmpfiles` configuration can handle that for a large part of the audience) => https://github.com/networkupstools/nut/issues/1298
 
 At this point you should revise the locations for PID files (e.g. `/var/run/nut`) and pipe files (e.g. `/var/state/ups`) that they exist and permissions remain suitable for NUT run-time user selected by your configuration, and typically stop your original NUT drivers, data-server (upsd) and upsmon, and restart them using the new binaries.
 
@@ -80,10 +80,13 @@ For modern Linux distributions with systemd this could go like below, to re-enab
    sudo systemd-tmpfiles --create && \
    sudo systemctl disable nut.target nut-driver.target nut-monitor nut-server nut-driver-enumerator.path nut-driver-enumerator.service && \
    sudo systemctl enable  nut.target nut-driver.target nut-monitor nut-server nut-driver-enumerator.path nut-driver-enumerator.service && \
+   { sudo systemctl restart udev || true ; } && \
    sudo systemctl restart nut-driver-enumerator.service nut-monitor nut-server
 ````
 
-Note the several attempts to stop old service units -- naming did change from 2.7.4 and older releases, through 2.8.0, and up to current codebase. 
+Note the several attempts to stop old service units -- naming did change from 2.7.4 and older releases, through 2.8.0, and up to current codebase.
+
+You may also have to restart (or reload if supported) some system services if your updates impact them, like `udev` for updates USB support (note also #1342 regarding change from `udev.rules` to `udev.hwdb` file with NUT v2.8.0 or later -- may have to remove the older one manually).
 
 ### Iterating with a systemd deployment
 

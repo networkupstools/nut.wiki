@@ -100,6 +100,5 @@ If you are iterating NUT builds from GitHub, or local development branches, you 
    sudo systemctl restart nut-driver-enumerator.service nut-monitor nut-server
 ````
 
-Hope this helps,
-
+Hope this helps,<br>
 Jim Klimov

@@ -99,3 +99,6 @@ If you are iterating NUT builds from GitHub, or local development branches, you 
    sudo systemd-tmpfiles --create && \
    sudo systemctl restart nut-driver-enumerator.service nut-monitor nut-server
 ````
+
+Hope this helps,
+Jim Klimov

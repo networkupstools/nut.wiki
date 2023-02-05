@@ -43,6 +43,11 @@ An "in-place" *testing* build would probably go along the lines of:
 ### Analyze and/or post back the data-dump
 ````
 
+NOTE: to probe a device for which you do not have an `ups.conf` section yet, you must specify `-s name` and all config options (including `port`) on command-line with `-x` arguments, e.g.:
+````
+:; ./drivers/nutdrv_qx -s tempups -d1 -DDDDDD -x port=auto -x vendorid=... -x productid=... -x subdriver=...
+````
+
 ## Replacing a NUT deployment
 
 While `ci_build.sh inplace` can be a viable option for preparation of local builds, you may want to have precise control over `configure` options (e.g. choice of required drivers, or enabled documentation).

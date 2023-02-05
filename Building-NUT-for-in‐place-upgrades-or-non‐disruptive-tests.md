@@ -1,3 +1,5 @@
+NOTE: Since PR https://github.com/networkupstools/nut/pull/1845 a variant of this article is tracked in https://github.com/networkupstools/nut/blob/master/INSTALL.nut document. That copy is anticipated to more closely reflect the procedures for accompanying NUT source code revision, than this version-agnostic Wiki article.
+
 ## Overview
 
 Since late 2022/early 2023 NUT codebase supports "in-place" builds which try their best to discover the configuration of an earlier build (configuration and run-time paths and OS accounts involved, maybe an exact configuration if stored in deployed binaries).

@@ -38,7 +38,7 @@ An "in-place" *testing* build would probably go along the lines of:
 :; cd nut
 :; ./ci_build.sh inplace
 ### Temporarily stop your original drivers
-:; ./drivers/nutdrv_qx -a DEVNAME_FROM_UPS_CONF -d1 -DDDDDD # -x override...=...
+:; ./drivers/nutdrv_qx -a DEVNAME_FROM_UPS_CONF -d1 -DDDDDD # -x override...=... -x subdriver=...
 ### Can start back your original drivers
 ### Analyze and/or post back the data-dump
 ````

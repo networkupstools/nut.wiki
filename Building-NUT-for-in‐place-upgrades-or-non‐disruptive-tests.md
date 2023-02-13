@@ -98,6 +98,8 @@ Note the several attempts to stop old service units -- naming did change from 2.
 
 You may also have to restart (or reload if supported) some system services if your updates impact them, like `udev` for updates USB support (note also [PR #1342](https://github.com/networkupstools/nut/pull/1342) regarding change from `udev.rules` to `udev.hwdb` file with NUT v2.8.0 or later -- may have to remove the older one manually).
 
+Alternately, if you just want to test a newly built driver -- especially if you added support for new USB `VID:PID` pairs -- make sure it starts as `root` (`sudo DRIVERNAME -u root ...` on command line, or `RUN_AS_USER` in `ups.conf`), and does not care much about `devfs` permissions.
+
 ### Iterating with a systemd deployment
 
 If you are iterating NUT builds from GitHub, or local development branches, you may get away with shorter constructs to just restart the services (if you know there were no changes to unit file definitions), e.g.:

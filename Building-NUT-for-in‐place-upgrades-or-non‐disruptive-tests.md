@@ -68,7 +68,7 @@ This goes similar to usual build and install from Git:
 :; cd nut
 :; ./autogen.sh
 :; ./configure --enable-inplace-runtime # --maybe-some-other-options
-:; make -j 4 all check && sudo make install
+:; make -j 4 all && make -j 4 check && sudo make install
 ````
 
 Note that `make install` does not currently handle all the nuances that packaging installation scripts would, such as customizing filesystem object ownership, daemon restarts, etc. or even creating locations like `/var/state/ups` and `/var/run/nut` as part of the `make` target (but e.g. the delivered `systemd-tmpfiles` configuration can handle that for a large part of the audience) => [issue #1298](https://github.com/networkupstools/nut/issues/1298)
@@ -79,8 +79,12 @@ At this point you should revise the locations for PID files (e.g. `/var/run/nut`
 
 For modern Linux distributions with systemd this could go like below, to re-enable services (creating proper symlinks) and get them started:
 ````
-...
-:; make -j 4 all check && \
+:; cd /tmp
+:; git clone https://github.com/networkupstools/nut
+:; cd nut
+:; ./autogen.sh
+:; ./configure --enable-inplace-runtime # --maybe-some-other-options
+:; make -j 4 all && make -j 4 check && \
    { sudo systemctl stop nut-monitor nut-server || true ; } && \
    { sudo systemctl stop nut-driver.service || true ; } && \
    { sudo systemctl stop nut-driver.target || true ; } && \
@@ -104,8 +108,16 @@ Alternately, if you just want to test a newly built driver -- especially if you 
 
 If you are iterating NUT builds from GitHub, or local development branches, you may get away with shorter constructs to just restart the services (if you know there were no changes to unit file definitions), e.g.:
 ````
-...
-:; make -j 4 all check && \
+:; cd /tmp
+:; git clone -b master https://github.com/networkupstools/nut
+:; cd nut
+:; git checkout -b issue-1234 ### your PR branch name, arbitrary
+:; ./autogen.sh
+:; ./configure --enable-inplace-runtime # --maybe-some-other-options
+
+### Iterate your code changes (e.g. PR draft), build and install with:
+
+:; make -j 4 all && make -j 4 check && \
    sudo make install && \
    sudo systemctl daemon-reload && \
    sudo systemd-tmpfiles --create && \

@@ -7,3 +7,5 @@ While there are several good entries in the menu, ones referenced most frequentl
 * [Running NUT in an LXC container](https://github.com/networkupstools/nut/wiki/Running-NUT-in-an-LXC-container)
 * [Troubleshooting eventual disconnections (Data stale)](https://github.com/networkupstools/nut/wiki/Troubleshooting-eventual-disconnections-(Data-stale))
 * [NUT for Windows](https://github.com/networkupstools/nut/wiki/NUT-for-Windows)
+
+Also keep in mind the [documentation links from NUT website](https://networkupstools.org/documentation.html)

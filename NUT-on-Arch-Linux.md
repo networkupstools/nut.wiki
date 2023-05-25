@@ -1,0 +1,1 @@
+See notes in Arch Linux wiki: https://wiki.archlinux.org/title/Network_UPS_Tools

@@ -1,6 +1,6 @@
 # Intro
 
-CPS devices and their clones are quite popular, so it is inevitable some issues crop up and become well-known. This page hopes to summarize some of them. See also direct reports labeled as https://github.com/networkupstools/nut/labels/CyberPower%20%28CPS%29
+CPS devices and their clones are quite popular, so it is inevitable some issues crop up and become well-known. This page hopes to summarize some of them. See also direct reports labeled as [CyberPower (CPS)](https://github.com/networkupstools/nut/labels/CyberPower%20%28CPS%29)
 
 ## Regular disconnections
 
@@ -18,12 +18,12 @@ See links from https://github.com/networkupstools/nut/wiki/Troubleshooting-event
 * https://github.com/networkupstools/nut/issues/520#issuecomment-870831642
 
 > I've noticed that with one Cyberpower model... not this one, (PR1000LCDRTXL2U) that only certain values for battery.charge.low are allowed. Anything outside of the allowed values are rounded or ignored.
-
+>
 > For that model, the only allowed values are `[60,55,50,45,40,35,30,25,20]`
-
+>
 > So in some cases, your UPS may not support a value of e.g. `10` for the `battery.charge.low` setting.
-
+>
 > A bash loop like this can help you map out the allowed values.
-````
-for i in {90..0}; do echo "set to $i"; upsrw -s battery.charge.low=$i -u * -p * cps-big; sleep 1; upsc cps-big battery.charge.low;echo ""; done
-````
+> ````
+> for i in {90..0}; do echo "set to $i"; upsrw -s battery.charge.low=$i -u * -p * cps-big; sleep 1; upsc cps-big battery.charge.low;echo ""; done
+> ````

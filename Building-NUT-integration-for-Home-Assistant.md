@@ -1,6 +1,7 @@
 Beside the approach detailed below, you may also want to look at:
 
 * https://github.com/balves42/docker-tools/blob/main/README.md
+* See also: [NUT with Proxmox and Home Assistant](https://github.com/networkupstools/nut/wiki/NUT-with-Proxmox-and-Home-Assistant)
 
 
 

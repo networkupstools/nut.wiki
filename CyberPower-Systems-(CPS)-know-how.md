@@ -1,6 +1,6 @@
 # Intro
 
-CPS devices and their clones are quite popular, so it is inevitable some issues crop up and become well-known. This page hopes to summarize some of them. See also direct reports labeled as [CyberPower (CPS)](https://github.com/networkupstools/nut/labels/CyberPower%20%28CPS%29)
+CPS devices and their clones are quite popular, so it is inevitable some issues crop up and become well-known. This page hopes to summarize some of them. Some information contributed by the community ended up in NUT documentation or GitHub issues and "TL;DR" of it is adapted here. See also direct reports labeled as [CyberPower (CPS)](https://github.com/networkupstools/nut/labels/CyberPower%20%28CPS%29)
 
 ## Regular disconnections
 
@@ -25,5 +25,8 @@ See links from https://github.com/networkupstools/nut/wiki/Troubleshooting-event
 >
 > A bash loop like this can help you map out the allowed values.
 > ````
-> for i in {90..0}; do echo "set to $i"; upsrw -s battery.charge.low=$i -u * -p * cps-big; sleep 1; upsc cps-big battery.charge.low;echo ""; done
+> :; for i in {90..0}; do \
+>        echo "set to $i"; upsrw -s battery.charge.low=$i -u * -p * cps-big; sleep 1; \
+>        upsc cps-big battery.charge.low; echo ""; \
+>    done
 > ````

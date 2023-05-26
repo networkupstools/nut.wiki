@@ -17,7 +17,7 @@ See links from https://github.com/networkupstools/nut/wiki/Troubleshooting-event
 
 * https://github.com/networkupstools/nut/issues/520#issuecomment-870831642
 
-> I've noticed that with one Cyberpower model... not this one, (PR1000LCDRTXL2U) that only certain values for battery.charge.low are allowed. Anything outside of the allowed values are rounded or ignored.
+> I've noticed that with one Cyberpower model... not this one, (PR1000LCDRTXL2U) that only certain values for `battery.charge.low` are allowed. Anything outside of the set of allowed values are rounded or ignored.
 >
 > For that model, the only allowed values are `[60,55,50,45,40,35,30,25,20]`
 >

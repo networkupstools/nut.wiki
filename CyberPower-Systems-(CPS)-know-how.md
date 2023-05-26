@@ -1,6 +1,6 @@
 # Intro
 
-CPS devices and their clones are quite popular, so it is inevitable some issues crop up and become well-known. This page hopes to summarize some of them. Some information contributed by the community ended up in NUT documentation or GitHub issues and "TL;DR" of it is adapted here. See also direct reports labeled as [CyberPower (CPS)](https://github.com/networkupstools/nut/labels/CyberPower%20%28CPS%29)
+CPS devices and their clones/rebrands/siblings are quite popular, so it is inevitable some issues crop up and become well-known. This page hopes to summarize some of them. Some information contributed by the community ended up in NUT documentation or GitHub issues and "TL;DR" of it is adapted here. See also direct reports labeled as [CyberPower (CPS)](https://github.com/networkupstools/nut/labels/CyberPower%20%28CPS%29)
 
 ## Regular disconnections
 

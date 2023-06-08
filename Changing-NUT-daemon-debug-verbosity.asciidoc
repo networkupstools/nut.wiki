@@ -28,6 +28,7 @@ A typical change to bump debug verbosity would look like this:
 +    /usr/local/ups/bin/upsd -DDDDDD &
      ;;
 -----
+
 * ...for systemd units you are encouraged to add a drop-in configuration file to override original lines, but it is technically possible to edit the original unit files for short-lived changes. In either case, don't forget to `systemd daemon-reload` after editing and before restarting the unit. The effective change would be like:
 ----
 -Type=forking

@@ -1,5 +1,6 @@
 Beside the approach detailed below, you may also want to look at:
 
+* https://github.com/hassio-addons/addon-nut itself
 * https://github.com/balves42/docker-tools/blob/main/README.md
 * See also: [NUT with Proxmox and Home Assistant](https://github.com/networkupstools/nut/wiki/NUT-with-Proxmox-and-Home-Assistant)
 * See also: [How to Install Home Assistant Container on Windows and Publish an MQTT Message](https://www.codeproject.com/Articles/5353463/How-to-Install-Home-Assistant-Container-on-Windows) because why not

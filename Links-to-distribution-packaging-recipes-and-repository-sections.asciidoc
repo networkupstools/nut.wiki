@@ -49,6 +49,6 @@ NOTE: Please keep in sync with `docs/download.txt` over time
       and link:https://pkg.openindiana.org/hipster/en/search.shtml?token=nut&action=Search[OpenIndiana latest rolling builds]
 
 - Storage appliances and other integrations (often based on one of the above):
-    * link:https://github.com/networkupstools/nut/labels/unraid[unRaid]: https://github.com/dmacias72/NUT-unRAID
+    * link:https://github.com/networkupstools/nut/labels/unraid[unRaid]: https://github.com/dmacias72/NUT-unRAID/ and https://github.com/SimonFair/NUT-unRAID/
     * link:https://github.com/networkupstools/nut/wiki/Building-NUT-integration-for-Home-Assistant[Home Assistant]: https://github.com/balves42/docker-tools and https://github.com/hassio-addons/addon-nut
     * Docker: https://github.com/instantlinux/docker-tools/tree/main/images/nut-upsd

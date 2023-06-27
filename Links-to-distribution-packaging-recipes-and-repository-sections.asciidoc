@@ -27,6 +27,7 @@ NOTE: Please keep in sync with `docs/download.txt` over time
     * link:https://github.com/openwrt/packages/tree/master/net/nut[OpenWRT recipes]
     * link:http://sotirov-bg.net/slackpack/search.cgi?q=nut[Slackware package overview]
     * link:https://github.com/void-linux/void-packages/tree/master/srcpkgs/network-ups-tools[Void Linux recipes]
+    * link:https://git.altlinux.org/gears/n/nut.git?p=nut.git;a=tree;f=.gear;hb=HEAD[ALT Linux recipes and patches]
 
 - BSD systems:
     * link:https://cgit.freebsd.org/ports/tree/sysutils/nut-devel[FreeBSD package recipe (devel)],

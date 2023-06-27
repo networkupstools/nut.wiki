@@ -46,3 +46,8 @@ NOTE: Please keep in sync with `docs/download.txt` over time
 - illumos/Solaris:
     * link:https://github.com/OpenIndiana/oi-userland/tree/oi/hipster/components/sysutils/nut[OpenIndiana oi-userland recipe]
       and link:https://pkg.openindiana.org/hipster/en/search.shtml?token=nut&action=Search[OpenIndiana latest rolling builds]
+
+- Storage appliances and other integrations (often based on one of the above):
+    * link:https://github.com/networkupstools/nut/labels/unraid[unRaid]: https://github.com/dmacias72/NUT-unRAID
+    * link:https://github.com/networkupstools/nut/wiki/Building-NUT-integration-for-Home-Assistant[Home Assistant]: https://github.com/balves42/docker-tools and https://github.com/hassio-addons/addon-nut
+    * Docker: https://github.com/instantlinux/docker-tools/tree/main/images/nut-upsd

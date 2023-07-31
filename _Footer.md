@@ -9,5 +9,6 @@ While there are several good entries in the menu, ones referenced most frequentl
 * [Troubleshooting eventual disconnections (Data stale)](https://github.com/networkupstools/nut/wiki/Troubleshooting-eventual-disconnections-(Data-stale)) and [CyberPower Systems (CPS) know-how](https://github.com/networkupstools/nut/wiki/CyberPower-Systems-(CPS)-know-how)
 * [NUT for Windows](https://github.com/networkupstools/nut/wiki/NUT-for-Windows)
 * [NUT HCL and DDL](https://github.com/networkupstools/nut/wiki/NUT-HCL-and-DDL)
+* [Code contributions, PRs, PGP and DCO](https://github.com/networkupstools/nut/wiki/Code-contributions,-PRs,-PGP-and-DCO)
 
 Also keep in mind the [documentation links from NUT website](https://networkupstools.org/documentation.html) and [the FAQ](https://networkupstools.org/docs/FAQ.html) in particular.

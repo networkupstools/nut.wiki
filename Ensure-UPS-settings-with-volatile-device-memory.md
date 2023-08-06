@@ -48,5 +48,5 @@ _The `-w` parameter is very important when you call multiple `upsrw` commands_
 
 **Set permissions on the script-file**:
 ```
-chmod u=rwx,g=rwx,o=--- /etc/nut/CustomStartupProperties.sh
+:; chmod u=rwx,g=rwx,o=--- /etc/nut/CustomStartupProperties.sh
 ```

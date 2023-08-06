@@ -2,7 +2,7 @@
 
 Many devices accept settings over their protocol, although some of those only remember them until a power cycle.
 
-In this case it is useful to have their NUT "primary" server re-write the settings whenever it starts. Note that per discussions in e.g. #1993 currently (as of NUT v2.8.0 or earlier, as of this writing) an `ups.conf` section attribute to `override.something` sets a driver-known value but does not propagate it actually to the device when a driver starts.
+In this case it is useful to have their NUT "primary" server re-write the settings whenever it starts. Note that per discussions in e.g. [issue #1993](https://github.com/networkupstools/nut/issues/1993) currently (as of NUT v2.8.0 or earlier, as of this writing) an `ups.conf` section attribute to `override.something` sets a driver-known value but does not propagate it actually to the device when a driver starts.
 
 # systemd
 

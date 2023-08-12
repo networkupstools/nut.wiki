@@ -49,9 +49,12 @@ You are advised to read up on the set-up from various sources, to get a better g
 Some hints about GPG+Git troubleshooting:
 * Make sure your git `user.signingkey` configuration is set up (global, or repo-specific) and exists in known GPG keychain:
 ````
-:; gpg -K --keyid-format LONG | grep -w "`git config --get-all user.signingkey`"
+:; gpg -K --keyid-format LONG \
+   | grep -w "`git config --get-all user.signingkey`"
 ````
 * Also make sure your commit username and email match the ones used in PGP identity:
 ````
-:; gpg -K --keyid-format LONG | grep "`git config --get-all user.name`" | grep "<`git config --get-all user.email`>"
+:; gpg -K --keyid-format LONG \
+   | grep "`git config --get-all user.name`" \
+   | grep "<`git config --get-all user.email`>"
 ````

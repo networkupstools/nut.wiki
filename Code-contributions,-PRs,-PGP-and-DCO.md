@@ -47,6 +47,10 @@ You are advised to read up on the set-up from various sources, to get a better g
 * https://github.com/PowerShell/Win32-OpenSSH/issues/827 has quite a few details about set-up of SSH authentication with PGP, with "under-the-hood" information useful on various platforms
 
 Some hints about GPG+Git troubleshooting:
+* To check that signing a commit worked, you can verify it with:
+````
+:; git log --show-signature -1
+````
 * Make sure your git `user.signingkey` configuration is set up (global, or repo-specific) and exists in known GPG keychain:
 ````
 :; gpg -K --keyid-format LONG \
@@ -58,3 +62,8 @@ Some hints about GPG+Git troubleshooting:
    | grep "`git config --get-all user.name`" \
    | grep "<`git config --get-all user.email`>"
 ````
+* To auto-sign every commit (needs other setup, e.g. the user key, possibly path to `gpg` via `git config --global gpg.program gpg`, etc. -- as detailed in articles):
+````
+:; git config --global commit.gpgsign true
+````
+* It sometimes helps to un-stuck the agent: `gpgconf --kill gpg-agent ; sleep 3; gpg-agent`

@@ -45,3 +45,13 @@ You are advised to read up on the set-up from various sources, to get a better g
 * [Gist: How to configure a repository to push to github](https://gist.github.com/baconglucose/079abdcbefa31d0f795d1bf7fd247b0f)
 * [Gist: GPG/PGP best practices and example commands](https://gist.github.com/ciardullo-apps/8f57b5ea827b7beae0a1edabaf473874)
 * https://github.com/PowerShell/Win32-OpenSSH/issues/827 has quite a few details about set-up of SSH authentication with PGP, with "under-the-hood" information useful on various platforms
+
+Some hints about GPG+Git troubleshooting:
+* Make sure your git `user.signingkey` configuration is set up (global, or repo-specific) and exists in known GPG keychain:
+````
+:; gpg -K --keyid-format LONG | grep -w "`git config --get-all user.signingkey`"
+````
+* Also make sure your commit username and email match the ones used in PGP identity:
+````
+:; gpg -K --keyid-format LONG | grep "`git config --get-all user.name`" | grep "<`git config --get-all user.email`>"
+````

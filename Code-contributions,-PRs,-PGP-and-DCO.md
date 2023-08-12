@@ -51,7 +51,7 @@ Some hints about GPG+Git troubleshooting:
 ````
 :; git log --show-signature -1
 ````
-* Make sure your git `user.signingkey` configuration is set up (global, or repo-specific) and exists in known GPG keychain:
+* Make sure your git `user.signingkey` configuration is set up (global, or repo-specific) and exists in known GPG keychain, and was not revoked/expired:
 ````
 :; gpg -K --keyid-format LONG \
    | grep -w "`git config --get-all user.signingkey`"
@@ -67,3 +67,19 @@ Some hints about GPG+Git troubleshooting:
 :; git config --global commit.gpgsign true
 ````
 * It sometimes helps to un-stuck the agent: `gpgconf --kill gpg-agent ; sleep 3; gpg-agent`
+* GPG may be picky about the terminal you use when it wants you to enter the key passphrase, e.g. a session under `su` or `screen` into a user account. To troubleshoot commit-signing failures, you can ask it directly, e.g.:
+````
+:; GIT_TRACE=1 git commit -sm 'Test signed commit'
+22:40:43.918331 git.c:444               trace: built-in: git commit -sm 'Test signed commit'
+22:40:43.919303 run-command.c:664       trace: run_command: gpg --status-fd=2 -bsau FF1234DEAF5678F00D
+error: gpg failed to sign the data
+fatal: failed to write commit object
+
+:; echo "dummy" | gpg -bsau "`git config --get-all user.signingkey`"
+gpg: signing failed: Inappropriate ioctl for device
+````
+  * For this issue in particular, it may help to set up your user `~/.profile` to include:
+````
+GPG_TTY=$(tty)
+export GPG_TTY
+````

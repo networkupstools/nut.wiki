@@ -67,7 +67,7 @@ Some hints about GPG+Git troubleshooting:
 :; git config --global commit.gpgsign true
 ````
 * It sometimes helps to un-stuck the agent: `gpgconf --kill gpg-agent ; sleep 3; gpg-agent`
-* GPG may be picky about the terminal you use when it wants you to enter the key passphrase, e.g. a session under `su` or `screen` into a user account. To troubleshoot commit-signing failures, you can ask it directly, e.g.:
+* GPG agent may be picky about the terminal you use when it wants you to enter the key passphrase, like a session under `su` or `screen` into a user account. To troubleshoot commit-signing failures, you can ask it directly, e.g.:
 ````
 :; GIT_TRACE=1 git commit -sm 'Test signed commit'
 22:40:43.918331 git.c:444               trace: built-in: git commit -sm 'Test signed commit'

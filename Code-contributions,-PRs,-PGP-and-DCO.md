@@ -69,8 +69,8 @@ Some hints about GPG+Git troubleshooting:
 * It sometimes helps to un-stuck the agent: `gpgconf --kill gpg-agent ; sleep 3; gpg-agent`
 * GPG agent may be picky about the terminal you use when it wants you to enter the key passphrase, like a session under `su` or `screen` into a user account. To troubleshoot commit-signing failures, you can ask it directly, e.g.:
 ````
-:; GIT_TRACE=1 git commit -sm 'Test signed commit'
-22:40:43.918331 git.c:444               trace: built-in: git commit -sm 'Test signed commit'
+:; GIT_TRACE=1 git commit -Ssm 'Test signed commit'
+22:40:43.918331 git.c:444               trace: built-in: git commit -Ssm 'Test signed commit'
 22:40:43.919303 run-command.c:664       trace: run_command: gpg --status-fd=2 -bsau FF1234DEAF5678F00D
 error: gpg failed to sign the data
 fatal: failed to write commit object

@@ -66,7 +66,7 @@ Some hints about GPG+Git troubleshooting:
 ````
 :; git config --global commit.gpgsign true
 ````
-* It sometimes helps to un-stuck the agent: `gpgconf --kill gpg-agent ; sleep 3; gpg-agent`
+* It sometimes helps to un-stuck the agent: `gpgconf --kill gpg-agent ; sleep 3; gpgconf --launch gpg-agent`
 * GPG agent may be picky about the terminal you use when it wants you to enter the key passphrase, like a session under `su` or `screen` into a user account. To troubleshoot commit-signing failures, you can ask it directly, e.g.:
 ````
 :; GIT_TRACE=1 git commit -Ssm 'Test signed commit'
@@ -82,4 +82,9 @@ gpg: signing failed: Inappropriate ioctl for device
 ````
 GPG_TTY=$(tty)
 export GPG_TTY
+````
+  * For some further SSH integrations read up on these tricks for your `.profile`:
+````
+SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+export SSH_AUTH_SOCK
 ````

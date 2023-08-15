@@ -16,5 +16,5 @@ Such situations may need to balance `pollinterval` (for `usbhid-ups`; see manpag
 There was some work in the lead-up to NUT v2.8.0 release and/or soon after it, which should have improved the drivers' own ability to detect a connection loss/freeze and try to reconnect, e.g. [PR #1335](https://github.com/networkupstools/nut/pull/1335), [PR #1430](https://github.com/networkupstools/nut/pull/1430), [PR #1632](https://github.com/networkupstools/nut/pull/1632), and possibly others.
 
 Also note that on some platforms it is possible to programmatically command the USB hardware (hubs, ports) to reset.
-* Linux: in current NUT source tree there is a contributed `usb_resetter` instruction for a [third-party script](https://github.com/netinvent/usb_resetter): https://github.com/networkupstools/nut/blob/master/scripts/usb_resetter/README.md
+* Linux: in current NUT source tree there is a contributed [`usb_resetter`](https://github.com/netinvent/usb_resetter) instruction for the third-party script: https://github.com/networkupstools/nut/blob/master/scripts/usb_resetter/README.md
 * Solaris/illumos: see an example use of `cfgadm` (as part of script to detect a hung driver and recycle the connection) in https://github.com/networkupstools/nut/blob/master/docs/solaris-usb.txt

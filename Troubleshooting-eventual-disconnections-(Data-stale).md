@@ -13,7 +13,7 @@ Discussions at:
 
 Such situations may need to balance `pollinterval` (for `usbhid-ups`; see manpages about equivalent settings for other drivers where available) to be frequent enough to keep the connection alive with their model, and modest enough to not outstay the welcome.
 
-There was some work in the lead-up to NUT v2.8.0 release and/or soon after it, which should have improved the drivers' own ability to detect a connection loss/freeze and try to reconnect, e.g. [PR #1632](https://github.com/networkupstools/nut/pull/1632), [PR #1335](https://github.com/networkupstools/nut/pull/1335), [PR #1430](https://github.com/networkupstools/nut/pull/1430) and possibly others.
+There was some work in the lead-up to NUT v2.8.0 release and/or soon after it, which should have improved the drivers' own ability to detect a connection loss/freeze and try to reconnect, e.g. [PR #1335](https://github.com/networkupstools/nut/pull/1335), [PR #1430](https://github.com/networkupstools/nut/pull/1430), [PR #1632](https://github.com/networkupstools/nut/pull/1632), and possibly others.
 
 Also note that on some platforms it is possible to programmatically command the USB hardware (hubs, ports) to reset.
 * Linux: in current NUT source tree there is a contributed `usb_resetter` instruction for a third-party script: https://github.com/networkupstools/nut/blob/master/scripts/usb_resetter/README.md

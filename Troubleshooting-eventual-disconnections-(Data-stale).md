@@ -6,6 +6,7 @@ Discussions at:
 * https://nmaggioni.xyz/2017/03/14/NUT-CyberPower-UPS/
 * https://serverfault.com/questions/994338/how-can-i-fix-my-ups-repeatedly-disconnecting-and-reconnecting/995122#995122
 * https://github.com/networkupstools/nut/issues/475
+* https://github.com/networkupstools/nut/issues/786
 * https://github.com/networkupstools/nut/issues/1029
 * https://forum.netgate.com/topic/4220/trouble-with-nut-and-backups-xs-1500-via-usb/4?lang=en-US
 

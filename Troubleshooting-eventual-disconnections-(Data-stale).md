@@ -18,4 +18,5 @@ There was some work in the lead-up to NUT v2.8.0 release and/or soon after it, w
 
 Also note that on some platforms it is possible to programmatically command the USB hardware (hubs, ports) to reset.
 * Linux: in current NUT source tree there is a contributed [`usb_resetter`](https://github.com/netinvent/usb_resetter) instruction for the third-party script: https://github.com/networkupstools/nut/blob/master/scripts/usb_resetter/README.md
+    * ...or conjure up something of that sort with `usbutils` package and its `usbreset` tool, see https://wiki.ubuntuusers.de/usbreset/
 * Solaris/illumos: see an example use of `cfgadm` (as part of script to detect a hung driver and recycle the connection) in https://github.com/networkupstools/nut/blob/master/docs/solaris-usb.txt

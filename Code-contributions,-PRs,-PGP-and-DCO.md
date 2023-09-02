@@ -88,3 +88,11 @@ export GPG_TTY
 SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 export SSH_AUTH_SOCK
 ````
+
+# Troubleshooting
+
+## Failed DCO checks due to lack of `Signed-off-by` lines in PRs
+
+A maintainer can click into the failure details and there should be a button to "Set DCO to pass". This should not be encouraged, but helps with old PRs that are stuck in review for whatever reason and the original author is no longer reachable.
+
+An author can do something like `git rebase upstream/master --signoff && git push --force-with-lease` (the failed DCO check details would suggest a more specific set of commands).

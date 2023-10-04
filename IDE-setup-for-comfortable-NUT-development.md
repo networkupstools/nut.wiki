@@ -1,4 +1,4 @@
-For NUT documentation suggestions on use of IDEs (NetBeans, Visual Studio Code...) to develop and debug NUT programs, see [the rendered page on NUT website](https://networkupstools.org/docs/developer-guide.chunked/developers.html#_integrated_development_environments_ides_and_debugging_nut) or https://github.com/networkupstools/nut/blob/master/docs/developers.txt in the source tree.
+For NUT documentation suggestions on use of IDEs (NetBeans, Visual Studio Code...) to develop and debug NUT programs, see https://github.com/networkupstools/nut/blob/master/docs/developers.txt in the source tree or [the rendered page on NUT website](https://networkupstools.org/docs/developer-guide.chunked/developers.html#_integrated_development_environments_ides_and_debugging_nut).
 
 # VSCode configuration
 

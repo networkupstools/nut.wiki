@@ -1,3 +1,6 @@
+> ℹ️ **_NOTE:_**\
+> Instructions below cover specifically builds similar to the latest respective distro packaging recipes as of this writing. An arguably more detailed and portable procedure can be found at https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests page.
+
 Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubuntu][] archives, you may need to compile a newer version of a driver to test a specific patch. These instructions are intended to help you build a copy of NUT that will partially install over the official .debs, and use the same pathnames.
 
 [Debian]: https://packages.debian.org/search?searchon=names&keywords=nut-server

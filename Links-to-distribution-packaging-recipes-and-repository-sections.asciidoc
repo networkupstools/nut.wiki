@@ -17,6 +17,7 @@ NOTE: Please keep in sync with `docs/download.txt` over time
     * link:https://src.fedoraproject.org/rpms/nut/tree/rawhide[Fedora Rawhide recipes]
       and link:https://src.fedoraproject.org/rpms/nut[Red Hat / Fedora packages]
     * link:https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=network-ups-tools-git[Arch Linux recipe]
+      or link:https://gitlab.archlinux.org/archlinux/packaging/packages/nut.git[GitLab variant]
       and link:https://aur.archlinux.org/packages/network-ups-tools-git[Arch Linux package info]
     * link:https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-power/nut[Gentoo Linux recipe]
       and link:http://packages.gentoo.org/package/sys-power/nut[Gentoo Linux package info]

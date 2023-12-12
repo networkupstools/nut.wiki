@@ -2,22 +2,33 @@ Since about 2010, many APC devices have largely deprecated the use of standard U
 
 But as of https://github.com/networkupstools/nut/pull/2063 with initial read-only handling support (and some linked issues and PRs before and after it) such support did appear in NUT release v2.8.1 and is still expanding (e.g. for commands and writable variables with https://github.com/networkupstools/nut/pull/2184 slated for NUT v2.8.2 or later).
 
-One caveat here is that the work with modbus from NUT relies on `libmodbus`, and the upstream project currently lacks the USB layer support. The author of PR #2063 linked above did implement it in https://github.com/EchterAgo/libmodbus/commits/rtu_usb (PR pending CLA acceptance in upstream) with instructions to build the custom `libmodbus` and then build NUT against it detailed in the PR #2063. A replica is retained in https://github.com/networkupstools/libmodbus/tree/rtu_usb fork:
+One caveat here is that the work with modbus from NUT relies on `libmodbus`, and the upstream project currently lacks the USB layer support. The author of PR #2063 linked above did implement it in https://github.com/EchterAgo/libmodbus/commits/rtu_usb (PR pending CLA acceptance in upstream) with instructions to build the custom `libmodbus` and then build NUT against it detailed in the PR #2063. A replica is retained in https://github.com/networkupstools/libmodbus/tree/rtu_usb fork.
+
+Adapting the instructions from that PR:
 
 > To install the patched `libmodbus`, you need to get the code and install it into a prefix somewhere:
 > 
 > ```
+> git clone -b rtu_usb https://github.com/networkupstools/libmodbus
+> cd libmodbus
 > ./autogen.sh
 > ./configure --prefix=/path/to/prefix
 > make install
 > ```
-> 
-> to compile NUT you need something like this:
+> (note you may need to `make && sudo make install` if you want to place this library variant into a system path, not in your home directory).
+>
+> To compile NUT you need something like this:
 > 
 > ```
+> git clone https://github.com/networkupstools/nut
+> cd nut
+> ./autogen.sh
 > ./configure --with-drivers=apc_modbus --with-usb --with-modbus \
 >    --with-modbus-includes=-I/path/to/prefix/include/modbus \
 >    --with-modbus-libs="-L/path/to/prefix/lib -lmodbus"
+> make
 > ```
 
-Without that change ("out of the box"), the APC devices using the protocol over Serial and TCP/IP links should "just work" with the new `apc_modbus` NUT driver.
+* See also https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests for general suggestions on custom NUT builds (and links to prerequisites for different platforms), and how to test if the custom driver works for you without installing it first into your system.
+
+With an "out of the box" `libmodbus` (without that `rtu_usb` change), the APC devices using the protocol over Serial and TCP/IP links should "just work" with the new `apc_modbus` NUT driver.

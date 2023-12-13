@@ -43,7 +43,7 @@ NOTE: Please keep in sync with `docs/download.txt` over time
 - Mac OS X:
     * link:https://github.com/fink/fink-distributions/blob/master/10.9-libcxx/stable/main/finkinfo/net/nut.info[Fink recipe]
       and link:http://pdb.finkproject.org/pdb/package.php/nut[Fink package overview]
-    * link:http://trac.macports.org/browser/trunk/dports/sysutils/nut/Portfile[MacPorts recipe on trac.macports.org] or link:https://github.com/macports/macports-ports/blob/master/sysutils/nut/Portfile[MacPorts recipe on github]
+    * link:https://github.com/macports/macports-ports/blob/master/sysutils/nut/Portfile[MacPorts recipe on GitHub] (or link:http://trac.macports.org/browser/trunk/dports/sysutils/nut/Portfile[MacPorts recipe on trac.macports.org - seems like legacy])
 
 - illumos/Solaris:
     * link:https://github.com/OpenIndiana/oi-userland/tree/oi/hipster/components/sysutils/nut[OpenIndiana oi-userland recipe]

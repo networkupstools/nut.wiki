@@ -11,6 +11,8 @@ Supports "diverting" packaged files, so that package updates of those fall into 
 
 Generally this trick can be used to move a packaged binary somewhere else and replace it with a wrapper script that sets environment variables and/or command line flags and `exec`'s the real thing. (Hacking a custom `LD_PRELOAD` or debugging comes to mind.)
 
+Normally for most of the NUT related scripting you are encouraged to customize the configuration files and point the `SHUTDOWNCMD`, `CMDSCRIPT` etc. to the custom filename which just does not conflict with packaging.
+
 ### SystemD drop-in snippets
 
 You don't have to (or rather even should not) rewrite packaged `*.service` and related files directly.

@@ -9,6 +9,8 @@ Supports "diverting" packaged files, so that package updates of those fall into 
 ### Customize your newly independent /bin/upssched-cmd
 ````
 
+Generally this trick can be used to move a packaged binary somewhere else and replace it with a wrapper script that sets environment variables and/or command line flags and `exec`'s the real thing. (Hacking a custom `LD_PRELOAD` or debugging comes to mind.)
+
 ### SystemD drop-in snippets
 
 You don't have to (or rather even should not) rewrite packaged `*.service` and related files directly.

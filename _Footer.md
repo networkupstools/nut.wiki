@@ -1,0 +1,15 @@
+Welcome to the Network UPS Tools (NUT) project Wiki, and feel free to contribute tricks and insights.
+
+While there are several good entries in the menu, ones referenced most frequently in issue discussions include:
+* [Building NUT for in-place upgrades or non-disruptive tests](https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests)
+* [Technicalities: Customizing (NUT) config files and scripts delivered by packaging](https://github.com/networkupstools/nut/wiki/Technicalities:-Customizing-(NUT)-config-files-and-scripts-delivered-by-packaging)
+* [Links to distribution packaging recipes and repository sections](https://github.com/networkupstools/nut/wiki/Links-to-distribution-packaging-recipes-and-repository-sections)
+* [Changing NUT daemon debug verbosity](https://github.com/networkupstools/nut/wiki/Changing-NUT-daemon-debug-verbosity)
+* [Building NUT integration for Home Assistant](https://github.com/networkupstools/nut/wiki/Building-NUT-integration-for-Home-Assistant)
+* [Running NUT in an LXC container](https://github.com/networkupstools/nut/wiki/Running-NUT-in-an-LXC-container)
+* [Troubleshooting eventual disconnections (Data stale)](https://github.com/networkupstools/nut/wiki/Troubleshooting-eventual-disconnections-(Data-stale)) and [CyberPower Systems (CPS) know-how](https://github.com/networkupstools/nut/wiki/CyberPower-Systems-(CPS)-know-how)
+* [NUT for Windows](https://github.com/networkupstools/nut/wiki/NUT-for-Windows)
+* [NUT HCL and DDL](https://github.com/networkupstools/nut/wiki/NUT-HCL-and-DDL)
+* [Code contributions, PRs, PGP and DCO](https://github.com/networkupstools/nut/wiki/Code-contributions,-PRs,-PGP-and-DCO)
+
+Also keep in mind the [documentation links from NUT website](https://networkupstools.org/documentation.html) and [the FAQ](https://networkupstools.org/docs/FAQ.html) in particular.

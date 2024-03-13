@@ -7,6 +7,10 @@ Benefits include, for example, that:
 
 This feature is currently supported for Linux systemd and Solaris/illumos SMF service management frameworks. PRs are of course welcome to extend it for more such systems.
 
+*Caveat emptor*: Many instructions about NUT suggest using `upsdrvctl` to manage driver lifecycle, or to run driver programs directly when troubleshooting with higher verbosity and/or picking the options for driver configuration. This can conflict with service unit instances created by NDE (which can in turn be automatically enabled as part of NUT packages) and managed by the OS to keep the drivers alive. The new driver program started on command line would typically kill off an older copy (assuming it is stuck), then systemd or SMF would revive the driver wrapped into the service instance and kill off the one started on command line.
+* When troubleshooting, remember to either temporarily stop the service units while fiddling with command-line driver instances, or to embrace the automatic reconfiguration and make use of `debug_min` setting temporarily to collect information into the service logs.
+* When managing driver instances, `upsdrvsvcctl` (part of NDE) can help.
+
 On the technical side, NDE is primarily a portable shell script which can parse configuration from the `ups.conf` global and per-device sections, and to discover the service instances for each device (along with saved checksum of last applied configuration), and compares the two lists. If there are any discrepancies (typically device sections appearing, disappearing, or being changed), NDE adds, removes or changes definitions of service units and stops/starts them as applicable, and notifies the `upsd` data server to reload configuration (or restart).
 
 * See current source code version at https://github.com/networkupstools/nut/blob/master/scripts/upsdrvsvcctl/nut-driver-enumerator.sh.in
@@ -14,7 +18,7 @@ On the technical side, NDE is primarily a portable shell script which can parse 
 
 For practical purposes, NDE is a script that people can run manually when they install NUT or change `ups.conf` definitions, and either a run-once service that takes effect during boot (to refresh current device lists), or a daemon that runs an infinite loop to pick up the changes over time (for monitoring platforms that track a varying population of power devices). Depending on the platform, other triggers may be available, e.g. "path" units which allow the OS to react to filesystem changes and trigger the run-once service (or send a refresh signal to daemon-mode service).
 
-It is accompanied by `upsdrvsvcctl` which allows to manage service management framework instances wrapping the drivers, while mimicing `upsdrvctl` (which manages driver daemon binaries directly):
+It is accompanied by `upsdrvsvcctl` which allows to manage service management framework instances wrapping the drivers, while mimicking `upsdrvctl` (which manages driver daemon binaries directly):
 * See current source code version at https://github.com/networkupstools/nut/blob/master/scripts/upsdrvsvcctl/upsdrvsvcctl.in
 * See current man page at https://github.com/networkupstools/nut/blob/master/docs/man/upsdrvsvcctl.txt or https://networkupstools.org/docs/man/upsdrvsvcctl.html
 

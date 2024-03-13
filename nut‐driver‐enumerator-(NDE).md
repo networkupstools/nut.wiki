@@ -17,3 +17,15 @@ For practical purposes, NDE is a script that people can run manually when they i
 It is accompanied by `upsdrvsvcctl` which allows to manage service management framework instances wrapping the drivers, while mimicing `upsdrvctl` (which manages driver daemon binaries directly):
 * See current source code version at https://github.com/networkupstools/nut/blob/master/scripts/upsdrvsvcctl/upsdrvsvcctl.in
 * See current man page at https://github.com/networkupstools/nut/blob/master/docs/man/upsdrvsvcctl.txt or https://networkupstools.org/docs/man/upsdrvsvcctl.html
+
+Depending on the OS and NUT release, you can see some or all of the following:
+* The `nut-driver-enumerator.sh` script which does all the work about parsing `ups.conf` and managing service units, its `libexecdir` location depends on packaging.
+* Single-shot runs (aimed at majority of users with rarely edited configurations):
+  * A `nut-driver-enumerator.service` (systemd) or `nut-driver-enumerator:default` (SMF) which runs once to add/remove `nut-driver` service unit instances and exits, typically upon OS boot or when triggered by external callers.
+  * A `nut-driver-enumerator.path` (systemd) to trigger single runs of `nut-driver-enumerator.service` whenever `ups.conf` is edited.
+* Daemon runs (aimed at larger monitoring systems whose population of known power devices can change frequently):
+  * A `nut-driver-enumerator-daemon.service` (systemd) or `nut-driver-enumerator:daemon` (SMF) which runs persistently, to pick up editions of `ups.conf` as it checks the file every minute or so, or instantly on-demand when it receives a signal.
+  * A `nut-driver-enumerator-daemon-activator.service` (systemd) which causes a "reload-or-restart" of the `nut-driver-enumerator-daemon.service` to cause instant processing (without waiting for a loop delay to expire).
+  * A `nut-driver-enumerator-daemon-activator.path` (systemd) to trigger single runs of `nut-driver-enumerator-daemon-activator.service` whenever `ups.conf` is edited.
+
+Obviously, the single-shot and daemon approaches are mutually exclusive. Depending on the OS capabilities (and throttling of those) and on the activated or disabled units, both approaches can result in automatic reconfiguration of `nut-driver` service instances as you edit the `ups.conf` file.

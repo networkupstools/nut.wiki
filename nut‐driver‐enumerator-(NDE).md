@@ -8,6 +8,7 @@ Benefits include, for example, that:
 * A failed and restarted driver no longer causes a restart of the whole NUT stack and does not impact fellow drivers that did not have any problems.
 * Initialization time of one driver (notably `snmp-ups` can have long first data walks) does not impact other drivers which can start in parallel (caveat: unless such init is CPU-intensive and there are very many drivers - may be a problem on weak appliances with grand plans).
 * Dependencies can be defined, whether prerequisites for the drivers (some need networking or similar facilities, others do not), or some further programs of your choice starting because a particular NUT driver runs.
+* Edition of `ups.conf` is automatically applied to the actual set of running NUT driver daemons.
 
 This feature is currently supported for Linux systemd and Solaris/illumos SMF service management frameworks. PRs are of course welcome to extend it for more such systems.
 

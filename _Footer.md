@@ -4,7 +4,7 @@ While there are several good entries in the menu, ones referenced most frequentl
 * [Building NUT for in-place upgrades or non-disruptive tests](https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests)
 * [Technicalities: Customizing (NUT) config files and scripts delivered by packaging](https://github.com/networkupstools/nut/wiki/Technicalities:-Customizing-(NUT)-config-files-and-scripts-delivered-by-packaging)
 * [Links to distribution packaging recipes and repository sections](https://github.com/networkupstools/nut/wiki/Links-to-distribution-packaging-recipes-and-repository-sections)
-* Troubleshooting `upsdrvctl` drivers not starting ("insufficient permissions on everything") possibly due to [nut-driver-enumerator services](https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)) having been there before you
+* Troubleshooting `upsdrvctl` drivers not starting ("insufficient permissions on everything") possibly due to [nut-driver-enumerator (NDE) services](https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)) having been there before you
 * [Changing NUT daemon debug verbosity](https://github.com/networkupstools/nut/wiki/Changing-NUT-daemon-debug-verbosity)
 * [Building NUT integration for Home Assistant](https://github.com/networkupstools/nut/wiki/Building-NUT-integration-for-Home-Assistant)
 * [Running NUT in an LXC container](https://github.com/networkupstools/nut/wiki/Running-NUT-in-an-LXC-container)

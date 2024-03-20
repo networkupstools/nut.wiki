@@ -6,9 +6,10 @@ One caveat here is that the work with modbus from NUT relies on `libmodbus`, and
 
 Adapting the instructions from that PR:
 
-> To install the patched `libmodbus`, you need to get the code and install it into a prefix somewhere:
+> To install the patched `libmodbus`, you need to get the code and install it into a prefix somewhere (e.g. `/usr/local` to not overlap with possible system-provided packages under `/usr`):
 > 
 > ```
+> cd ~/
 > git clone -b rtu_usb https://github.com/networkupstools/libmodbus
 > cd libmodbus
 > ./autogen.sh
@@ -20,6 +21,7 @@ Adapting the instructions from that PR:
 > To compile NUT you need something like this:
 > 
 > ```
+> cd ~/
 > git clone https://github.com/networkupstools/nut
 > cd nut
 > ./autogen.sh

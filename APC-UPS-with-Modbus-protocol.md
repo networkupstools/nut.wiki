@@ -13,7 +13,7 @@ Adapting the instructions from that PR:
 > git clone -b rtu_usb https://github.com/networkupstools/libmodbus
 > cd libmodbus
 > ./autogen.sh
-> ./configure --prefix=/path/to/prefix
+> ./configure --with-libusb --prefix=/path/to/prefix
 > make install
 > ```
 > (note you may need to `make && sudo make install` if you want to place this library variant into a system path, not in your home directory).

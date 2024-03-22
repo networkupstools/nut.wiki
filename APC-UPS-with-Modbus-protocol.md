@@ -16,7 +16,9 @@ Adapting the instructions from that PR:
 > ./configure --with-libusb --prefix=/path/to/prefix
 > make install
 > ```
-> (note you may need to `make && sudo make install` if you want to place this library variant into a system path, not in your home directory).
+> NOTES:
+> * you may need to `make && sudo make install` if you want to place this library variant into a system path, not in your home directory).
+> * conversely, you may want to `./configure --with-libusb --enable-static --disable-shared --prefix=/path/to/prefix` and only build and install a static `libmodbus.a` (can well be into `/tmp` or similar location) so the custom modbus logic gets built directly into `apc_modbus` binary and there would be no conflict with a dynamic library file available elsewhere in the system
 >
 > To compile NUT you need something like this:
 > 

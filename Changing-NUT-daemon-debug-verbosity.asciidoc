@@ -65,6 +65,8 @@ Aug 05 12:26:21 pve usbhid-ups[2790307]: Applying debug level 0 received during 
 
 Also since link:https://github.com/networkupstools/nut/pull/1915[PR #1915], numerous daemons (`upsd`, `upsmon`, drivers, `upsdrvctl`, `upssched`) which accepted `-D` option for debug setting previously, now can also honour a `NUT_DEBUG_LEVEL=NUM` environment variable if no `-D` arguments were provided. Unlike those arguments, the environment variable does not enforce that daemons run in foreground mode by default.
 
+* For systemd units as well as init scripts which parse the `nut.conf` file (or similar collection of shell environment variable settings), a `NUT_DEBUG_LEVEL=NUM` can be set there.
+
 ## NUT v2.8.0
 
 Since link:https://github.com/networkupstools/nut/pull/683[PR #683] many NUT daemons support a `debug_min NUMBER` setting (with upper-/lower-casing to match other keywords in respective configuration files) which allows to set a non-zero initial debug verbosity for the respective program, without affecting the fore-/back-ground mode. That effort also added explicit `-F` and `-B` CLI options to many daemons, to request a fore-/back-ground mode explicitly, with default behavior remaining backwards-compatible (go to background unless debugging).

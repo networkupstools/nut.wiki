@@ -24,8 +24,26 @@ With the above Arduino handling status updates to NUT there are many choices for
 Sample 12V equipment. Can be used for loads less than 800-1000W. Beyond this, use 24/48V 
 * 12V Pure sine inverter. It's going to run 24/7 so reliability may be a concern. Possibly derate it to extend lifetime?
 * 12V Lead acid battery bank. Size this for the load and the run time you want.
-* PowerMax RV 12V converter/charger. This does AC/DC conversion, chargers the battery, powers and inverter when AC power is on.
+* PowerMax RV 12V converter/charger. 
 * Cables to connect the above. Size them for the load. 4/6/8AWG may be needed depending on equipment and load.
+* Arduino to monitor AC presence and DC voltage
+The equipment is connected so the inverter and the battery bank are wired as parallel loads to the converter/charger. When AC power is on, the converter is powering the inverter. When power is off, the converter shuts down and the battery provides power to the inverter instantly. The AC load downstream of the UPS is always powered by the inverter.
+
+
+
+### Minimal line interactive architecture
+Sample 12V equipment. Can be used for loads less than 800-1000W. Beyond this, use 24/48V 
+* 12V Pure sine inverter. Size for the load you have, ensure the inverter can handle the voltage range of the battery bank.
+* 12V battery bank. Size this for the load and the run time you want.
+* Any quality battery charger appropriate for the battery chemistry.
+* Automatic Transfer switch (ATS) capable of switching in less than XXXX milliseconds. [This one from Amazon](https://www.amazon.com/gp/product/B0BRQ7KQQ7) may work, but isn't tested yet.
+The equipment is wired like this:
+1. Mains AC connects to charger AC in.
+1. Another Mains AC connects to the the "Utility" or "primary" ATS input.
+1. Battery and inverter are wired as parallel loads to the charger output.
+1. Inverter output connects to the "generator" or "secondary" ATS input
+1. AC Load connected to ATS output.
+This is the architecture in many consumer UPS'. The ATS switches between to AC inputs. If the primary input is on, it uses that. If that is off, it switches to the secondary (the inverter). In this case, the inverter is always running, but under virtually no load until a power outage. With this architecture, you do not need a powerful battery charger because the charger does not need to supply enough power to power the AC load downstream of the inverter. You do need to be careful selecting an ATS that will switch fast enough for your load and an inverter that will handle the initial surge. 
 
 
 ### Notes about battery choices

@@ -122,3 +122,5 @@ For further questions, check with HA project -- it has some decent docs on devel
 Later discussion in #590 suggested this example `Dockerfile` for the integration: https://github.com/networkupstools/nut/files/7525735/Dockerfile.txt
 
 Article https://telefoncek.si/2022/09/2022-09-21-priklop-ups-na-homeassistant/ (may need Google Translate) details HA setup to pass notifications about NUT events to the mobile app.
+
+[A comment from NUT GitHub discussion](https://github.com/networkupstools/nut/issues/2253#issuecomment-2114946239) details how to get into the container's shell to run (e.g. troubleshoot) NUT programs.

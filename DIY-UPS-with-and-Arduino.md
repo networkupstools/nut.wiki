@@ -54,3 +54,14 @@ Generally, you will find more equipment choices at 12V. But, be careful because 
 
 #### Battery chemistry
 This is a deep topic, there's no single right answer. Keep in mind the use case for your UPS. For many people, the battery is fully charged almost 100% of the time and discharged rarely. In many cases, a lead acid battery can be very cost effective for this. 
+
+## Future ideas
+It would be nicer to integrate everything. Functionally I think of it as
+- AC/DC PSU. I'd probably just buy this since I have no experience designing PSU
+- MCU that reports to NUT and controls battery charging
+- DC/DC battery charger. As long as the hardware can do constant-current and constant voltage. An MCU with the right code can drive that battery charge profiles.
+- AC detection, DC voltage sensing, DC current sensing.
+- Inverter driven by an EGS002 or similar module.
+- an ATS (if doing line interactive architecture). I'd buy this.
+
+It feels like a single PCB could handle the MCU with the charging and inverter components. The MCU isn't really required to run the inverter so maybe the inverter section could be its own board. It could all still fit inside a single case with the ATS. 

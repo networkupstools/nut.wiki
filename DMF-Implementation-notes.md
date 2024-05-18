@@ -1,4 +1,7 @@
 # Implementation notes
+
+See also: [DMF (Data Mapping File) spec](https://github.com/networkupstools/nut/wiki/DMF-(Data-Mapping-File)-spec) and [DMF Implementation status](https://github.com/networkupstools/nut/wiki/DMF-Implementation-status)
+
 ## For snmp-ups driver
 ### General considerations
 #### On the hard-coded mapping structures conversion to DMF

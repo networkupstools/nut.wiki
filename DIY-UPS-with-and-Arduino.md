@@ -4,6 +4,10 @@ _Be careful! Building this sort of project involves potentially lethal mains lev
 
 # NOTE: As of 2024-05-16, this is a work in progress.
 
+Links:
+* https://alioth-lists.debian.net/pipermail/nut-upsuser/2024-May/013669.html -- initial discussion
+* https://alioth-lists.debian.net/pipermail/nut-upsuser/2024-May/013675.html -- a different version of this text, somewhat better detailed than the Wiki variant at the moment of this linking
+
 # ROUGH OUTLINE
 ## NUT communication using Arduino
 The overall idea is to use an Arduino Pro Micro (built in USB connector) and the [HIDPowerDevice Arduino Library](https://github.com/abratchik/HIDPowerDevice) project. As of NUT v2.8.2, an Arduino Pro Micro using this library in a sketch will be correctly detected by NUT using the Arduino sub-driver for usb-hid. See `drivers/arduino-hid.c` in the NUT source code for details.

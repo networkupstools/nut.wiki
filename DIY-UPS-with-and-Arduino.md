@@ -10,13 +10,20 @@ The overall idea is to use an Arduino Pro Micro (built in USB connector) and the
 
 The HIDPowerDevice library has a sample sketch as an example. The rough idea is that once you initialize the library, you send reports to NUT periodically calling a `sendReport` function with various flags set. Ex:
 
-`PowerDevice.sendReport(HID_PD_PRESENTSTATUS, &iPresentStatus, sizeof(iPresentStatus));`
-`iPresentStatus` is a bitfield with a ton of info in it, like:
+````
+PowerDevice.sendReport(HID_PD_PRESENTSTATUS, &iPresentStatus, sizeof(iPresentStatus));
+````
+
+The `iPresentStatus` is a bitfield with a ton of info in it, like:
 `PRESENTSTATUS_ACPRESENT`, `PRESENTSTATUS_DISCHARGING`, `PRESENTSTATUS_CHARGING`, etc. See the project for full details. 
 
 A minimal implementation would look for the status of mains AC on a pin using an [opto-isolated AC detection module](https://www.amazon.com/gp/product/B082PWV586), then set or clear `HID_PD_PRESENTSTATUS` and call `sendReport()`
 
-A next step would be to use a voltage divider to sense the DC voltage and turn it into a percentage you can report with `PowerDevice.sendReport(HID_PD_REMAININGCAPACITY, &iRemaining, sizeof(iRemaining));`
+A next step would be to use a voltage divider to sense the DC voltage and turn it into a percentage you can report with:
+
+````
+PowerDevice.sendReport(HID_PD_REMAININGCAPACITY, &iRemaining, sizeof(iRemaining));
+````
 
 ## UPS components
 With the above Arduino handling status updates to NUT there are many choices for cobbling together a UPS.

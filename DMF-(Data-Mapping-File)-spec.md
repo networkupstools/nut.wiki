@@ -2,6 +2,8 @@ Tracker: [ Add support for external Data Mapping File #182 ](https://github.com/
 
 Version: v0.9
 
+See also: [DMF Implementation Status](https://github.com/networkupstools/nut/wiki/DMF-Implementation-status) and [DMF Implementation notes](https://github.com/networkupstools/nut/wiki/DMF-Implementation-notes)
+
 # Revision history
 v0.9: Initial proposal
 

@@ -1,5 +1,5 @@
 # WARNING! WARNING! WARNING!
-_Be careful! Building this sort of project involves potentially lethal mains level voltage and potentially high current. You need to understand how to do this safely, size components appropriately, etc._
+_Be careful! Building this sort of project involves potentially lethal mains level voltage, potentially high current, and potentially overheated cabling or contacts becoming a fire hazard. You need to understand how to do this safely, size components and match metals appropriately, etc._
 
 
 # NOTE: As of 2024-05-16, this is a work in progress.

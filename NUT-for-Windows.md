@@ -6,7 +6,13 @@ For the most popular practical cases (with USB/SNMP drivers) it should already w
 
 Another notable caveat is that the installer was not revived yet, so currently it is only possible to build NUT (or take a tarball from CI), and then fiddle with libusb configuration so the NUT driver and not stock "HID Battery" would handle the device => for more details see https://github.com/networkupstools/nut/issues/5, https://github.com/networkupstools/nut/issues/1050 and https://github.com/networkupstools/nut/issues/1690#issuecomment-1455206002 in particular. The latter discusses use of the third-party Zadig tool to specify which low-level USB drivers should handle certain VendorID:ProductID hits.
 
-I am not aware yet of any issues (nor success stories) about actually running the full stack with shutdowns and all on Windows alone. According to codebase, there were several generations of integration attempts for `upsmon` etc. running as Windows services and privileged enough to cause the shutdown. I know this worked in ~2005-2010 when I used it on some servers only running the `upsmon` for Windows, and talking to a driver and `upsd` running on a Solaris machine. Configuration-file based setup is equivalent on all platforms.
+I am not aware yet of any issues (nor success stories) about actually running the full stack with shutdowns and all on Windows alone. According to codebase, there were several generations of integration attempts for `upsmon` etc. running as Windows services and privileged enough to cause the shutdown. I know this worked in ~2005-2010 when I used it on some servers only running the `upsmon` for Windows, and talking to a driver and `upsd` running on a Solaris machine.
+
+Current code base builds should provide a `nut.exe` wrapper (recently modernized and documented in PR #2446) which can register NUT as a Windows service to handle starting/stopping of the daemons involved (with little granularity at the moment, either as a `netclient` with `upsmon` alone, or everything with a driver, data server `upsd` and client `upsmon`).
+
+To use a NUT data server running on Windows from external clients (or Virtual Machines running on same Windows), you may have quite an adventure with the built-in and/or third-party firewall and anti-virus software. Good luck!
+
+Finally it is worth noting that configuration-file based setup is equivalent on all platforms; CI builds (below) provide an `etc` directory with samples which you should adapt to your situation.
 
 Current NUT for Windows archives from CI are available at https://ci.appveyor.com/project/nut-travis/nut/build/artifacts - note this is a rolling URL for a "latest" build that may include PR checks; for a somewhat-stable codebase (PR merges to "master" branch) one needs to find the newest AppVeyor build link from a green-ticked commit at https://github.com/networkupstools/nut/commits/master history.
 

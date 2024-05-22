@@ -8,7 +8,7 @@ Another notable caveat is that the installer was not revived yet, so currently i
 
 I am not aware yet of any issues (nor success stories) about actually running the full stack with shutdowns and all on Windows alone. According to codebase, there were several generations of integration attempts for `upsmon` etc. running as Windows services and privileged enough to cause the shutdown. I know this worked in ~2005-2010 when I used it on some servers only running the `upsmon` for Windows, and talking to a driver and `upsd` running on a Solaris machine.
 
-Current code base builds should provide a `nut.exe` wrapper (recently modernized and documented in PR #2446) which can register NUT as a Windows service to handle starting/stopping of the daemons involved (with little granularity at the moment, either as a `netclient` with `upsmon` alone, or everything with a driver, data server `upsd` and client `upsmon`).
+Current code base builds should provide a `nut.exe` wrapper (recently modernized and documented in PR #2446) which can register NUT as a Windows service to handle starting/stopping of the daemons involved (with little granularity at the moment: either as a `netclient` with `upsmon` alone, or everything with a driver, data server `upsd` and client `upsmon` and attempts to power off the UPS during shutdown).
 
 To use a NUT data server running on Windows from external clients (or Virtual Machines running on same Windows), you may have quite an adventure with the built-in and/or third-party firewall and anti-virus software. Good luck!
 

@@ -4,7 +4,7 @@ But as of [PR #2063](https://github.com/networkupstools/nut/pull/2063) with init
 
 One caveat here is that the work with modbus from NUT relies on `libmodbus`, and the upstream project currently lacks the USB layer support. The author of PR #2063 linked above did implement it in https://github.com/EchterAgo/libmodbus/commits/rtu_usb (PR pending CLA acceptance in upstream) with instructions to build the custom `libmodbus` and then build NUT against it detailed in the PR #2063. A replica is retained in https://github.com/networkupstools/libmodbus/tree/rtu_usb fork.
 
-Adapting the instructions from that PR and the later [issue #2348](https://github.com/networkupstools/nut/issues/2348):
+Adapting the instructions from that PR:
 
 > To install the patched `libmodbus`, you need to get the code and install it into a prefix somewhere (e.g. `/usr/local` to not overlap with possible system-provided packages under `/usr`):
 > 

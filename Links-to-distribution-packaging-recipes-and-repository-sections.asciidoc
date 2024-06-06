@@ -53,4 +53,5 @@ NOTE: Please keep in sync with `docs/download.txt` over time
     * link:https://github.com/networkupstools/nut/labels/unraid[unRaid]: https://github.com/dmacias72/NUT-unRAID/ and https://github.com/SimonFair/NUT-unRAID/
     * link:https://github.com/networkupstools/nut/wiki/Building-NUT-integration-for-Home-Assistant[Home Assistant]: https://github.com/balves42/docker-tools and https://github.com/hassio-addons/addon-nut
     * Docker: https://github.com/instantlinux/docker-tools/tree/main/images/nut-upsd
-    * Entware-NG (archived) for OpenWRT and related firmwares: https://github.com/Entware/entware-ng-packages/blob/master/net/nut/Makefile
+    * Entware for OpenWRT and related firmwares: https://github.com/Entware/entware-packages/tree/master/net/nut
+      * Entware-NG (archived) for OpenWRT and related firmwares; up to NUT v2.7.4: https://github.com/Entware/entware-ng-packages/blob/master/net/nut/Makefile

@@ -5,6 +5,8 @@ NUT programs emit many messages to trace progress and provide other hints as dee
 
 The way to configure the verbosity setting depends on NUT version: with 2.8.0 or newer (e.g. custom builds) there are `debug_min NUM` settings for `ups.conf`, `upsd.conf`, `upsmon.conf` so it suffices just to edit the suitable config and reload/restart the daemon. For 2.7.4 and older releases, you have to edit their init-scripts or systemd units to add a `-D` parameter for one more level (max practical verbosity is 6, so `-DDDDDD` is common) and keep in mind that debug enabled via command-line puts the program into foreground mode (you may have to add `&` in init scripts, change `Type` in systemd units, etc.)
 
+Note that normally you should remove (comment away) the `debug_min=...` setting from config files (or added `-D...` CLI arguments in older scripts) when all runs okay and you are not troubleshooting, otherwise your syslog and associated storage would be needlessly stressed.
+
 ## Current development version (future NUT v2.8.1+)
 
 Since link:https://github.com/networkupstools/nut/issues/1903[issue #1903] and a series of later pull requests, there is limited support for driver reloading to change configuration of running daemons for options which are known to not require thorough re-initialization -- including the `debug_min` verbosity setting. This is integrated with the new `drivername -c reload*` and `upsdrvctl` command-line options, as well as with `nut-daemon-enumerator` script and service (systemd, SMF) which would previously only support restarting a driver if its configuration has changed.

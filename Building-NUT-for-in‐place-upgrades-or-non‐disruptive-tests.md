@@ -39,6 +39,8 @@ If you want to quickly test a particular pull request, see the link on top of th
 
 NOTE: this uses the `ci_build.sh` script to arrange some rituals and settings, in this case primarily to default the choice of drivers to auto-detection of what can be built, and to skip building documentation. Also note that this script supports many other scenarios for CI and developers, managed by `BUILD_TYPE` and other environment variables, which are not explored here.
 
+Keep in mind that if your system already has NUT installed and running, you would have to stop its original drivers first. Check [nut-driver-enumerator](https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)) page if your installed NUT is v2.8.0 or newer on Linux or Solaris/illumos, so it may have automatically managed `nut-driver` service instances.
+
 An "in-place" *testing* build would probably go along the lines of:
 
 ````

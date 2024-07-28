@@ -131,5 +131,17 @@ If you are iterating NUT builds from GitHub, or local development branches, you 
    sudo systemctl restart nut-driver-enumerator.service nut-monitor nut-server
 ````
 
+## Preferring the custom NUT build over packaged one
+
+As discussed in [issue #2559](https://github.com/networkupstools/nut/issues/2559#event-13669703364), it may be desired to both to keep NUT installed nominally via packaging (for asset tracking, user account audit, etc.) and to have the actually installed binaries and other files coming from a custom build.
+
+Some of the ways about it include:
+
+* Investigating packaging recipes used by the distribution, and tweaking them to build a package with your chosen custom source of NUT codebase
+* (Eventually) Using reference packaging recipes provided by NUT codebase itself.
+  * Some are already available, more anticipated via [#1316](https://github.com/networkupstools/nut/issues/1316) and perhaps auto-building via [#1209](https://github.com/networkupstools/nut/issues/1209) 
+* Telling the packaging system to not update NUT from distro. Don't forget to make a note for your future self to eventually re-allow this, when the version of NUT officially shipped by your OS distribution would be newer and better than the custom build.
+  * For Debian/Ubuntu-like systems this may involve `apt-mark hold` on `nut` `nut-client` `nut-monitor` and `nut-server` packages.
+
 _Hope this helps,<br>_
 _Jim Klimov_

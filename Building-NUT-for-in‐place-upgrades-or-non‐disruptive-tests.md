@@ -86,13 +86,15 @@ At this point you should revise the locations for PID files (e.g. `/var/run/nut`
 
 ### Replacing a systemd deployment
 
+Although mentioned in the `config-prereqs` document, remember to `apt install libsystemd-dev` for the `--with-libsystemd` flag to work (notifications and better service readiness integration). With prerequisites in place, it should be automatically detected and enabled by default.
+
 For modern Linux distributions with systemd this could go like below, to re-enable services (creating proper symlinks) and get them started:
 ````
 :; cd /tmp
 :; git clone https://github.com/networkupstools/nut
 :; cd nut
 :; ./autogen.sh
-:; ./configure --enable-inplace-runtime # --maybe-some-other-options
+:; ./configure --enable-inplace-runtime # --with-libsystemd --maybe-some-other-options
 :; make -j 4 all && make -j 4 check && \
    { sudo systemctl stop nut-monitor nut-server || true ; } && \
    { sudo systemctl stop nut-driver.service || true ; } && \

@@ -24,7 +24,8 @@ Also note that on some platforms it is possible to programmatically command the 
 Per https://github.com/networkupstools/nut/issues/2347#issuecomment-2035312831, if you regularly see messages like:
 ````
 Apr  3 19:38:58 Tower usbhid-ups[13220]: nut_libusb_get_report: Input/Output Error
-Apr  3 19:39:00 Tower usbhid-ups[13220]: #012Reconnecting. If you saw "nut_libusb_get_interrupt: Input/Output Error"
-     or similar message in the log above, try setting "pollonly" flag in "ups.conf" options section for this driver!
+Apr  3 19:39:00 Tower usbhid-ups[13220]: Reconnecting. If you saw
+    "nut_libusb_get_interrupt: Input/Output Error" or similar message in the log
+    above, try setting "pollonly" flag in "ups.conf" options section for this driver!
 ````
 ...these messages are often caused by `powertop --auto-tune` (on Linux, but equivalents exist for other platforms) which is known to modify the USB power management settings and cause such input/output errors due to hibernating of USB-connected UPS devices at times when they should communicate with NUT. Consider setting up the power management manually, with the ports used for UPS communications being exempt from power-saving.

@@ -15,7 +15,7 @@ This feature is currently supported for Linux systemd and Solaris/illumos SMF se
 # Cons (sort of)
 
 *Caveat emptor*: Many instructions about NUT suggest using `upsdrvctl` to manage driver lifecycle, or to run driver programs directly when troubleshooting with higher verbosity and/or picking the options for driver configuration. This can conflict with service unit instances created by NDE (which can in turn be automatically enabled as part of NUT packages) and managed by the OS to keep the drivers alive. The new driver program started on command line would typically kill off an older copy (assuming it is stuck), then systemd or SMF would revive the driver wrapped into the service instance and kill off the one started on command line.
-* When troubleshooting, remember to either temporarily stop the service units while fiddling with command-line driver instances, or to embrace the automatic reconfiguration and make use of `debug_min` setting temporarily to collect information into the service logs.
+* When troubleshooting, remember to either temporarily stop the service units while fiddling with command-line driver instances, or to embrace the automatic reconfiguration and make use of `debug_min` setting temporarily to collect information into the service logs. See [Changing NUT daemon debug verbosity](https://github.com/networkupstools/nut/wiki/Changing-NUT-daemon-debug-verbosity) for more details on that.
 * When managing driver instances, `upsdrvsvcctl` (part of NDE) can help.
 
 # Technical Details

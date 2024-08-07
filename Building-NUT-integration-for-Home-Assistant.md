@@ -5,7 +5,7 @@ Beside the approach detailed below, you may also want to look at:
 * See also: [NUT with Proxmox and Home Assistant](https://github.com/networkupstools/nut/wiki/NUT-with-Proxmox-and-Home-Assistant)
 * See also: [How to Install Home Assistant Container on Windows and Publish an MQTT Message](https://www.codeproject.com/Articles/5353463/How-to-Install-Home-Assistant-Container-on-Windows) because why not
 
-Note that Google commonly reports `a0d7b954-nut` as a hostname the plugin could be exposed as, at least to its HA host system.
+Note that per https://github.com/hassio-addons/addon-nut/blob/main/nut/DOCS.md the plugin could be exposed as `a0d7b954-nut` hostname, at least to its HA host system (so you could `upsc myups@a0d7b954-nut` from it when troubleshooting).
 
 _Originally posted by @DaftHonk at https://github.com/networkupstools/nut/issues/590#issuecomment-966777679_
 

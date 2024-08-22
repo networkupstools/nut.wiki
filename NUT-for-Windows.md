@@ -14,6 +14,9 @@ To use a NUT data server running on Windows from external clients (or Virtual Ma
 
 Finally it is worth noting that configuration-file based setup is equivalent on all platforms; CI builds (below) provide an `etc` directory with samples which you should adapt to your situation.
 
-Current NUT for Windows archives from CI are available at https://ci.appveyor.com/project/nut-travis/nut/build/artifacts - note this is a rolling URL for a "latest" build that may include PR checks; for a somewhat-stable codebase (PR merges to "master" branch) one needs to find the newest AppVeyor build link from a green-ticked commit at https://github.com/networkupstools/nut/commits/master history.
+Current NUT for Windows archives from CI are available at https://ci.appveyor.com/project/nut-travis/nut/build/artifacts - note this is a rolling URL for a "latest" build that may include PR checks; for a somewhat-stable codebase (PR merges to "master" branch) one needs to open the "History" tab (NOT "Current build") and find the newest AppVeyor build link from a green-ticked commit at https://github.com/networkupstools/nut/commits/master history. In AppVeyor Web UI, a master-branch build would have a small gray comment with only "master" branch name and a commit ID, without another branch name and commit as is done for pull request builds (they also have a gray title to that effect), e.g. you are usually after something like the lower of these two samples:
+
+![image](https://github.com/user-attachments/assets/09186a85-85cc-4d62-8a66-7648273c6fde)
+
 
 As with other efforts, community help is welcome and desired with testing, feedback, documentation and other PRs, and in this case - also with completing the known-missing codebase, installer, systems integration for installation, privileges, shutdown...

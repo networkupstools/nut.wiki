@@ -29,3 +29,7 @@ Apr  3 19:39:00 Tower usbhid-ups[13220]: Reconnecting. If you saw
     above, try setting "pollonly" flag in "ups.conf" options section for this driver!
 ````
 ...these messages are often caused by `powertop --auto-tune` (on Linux, but equivalents exist for other platforms) which is known to modify the USB power management settings and cause such input/output errors due to hibernating of USB-connected UPS devices at times when they should communicate with NUT. Consider setting up the power management manually, with the ports used for UPS communications being exempt from power-saving.
+
+A different situation may concern MGE/Eaton devices specifically with USB ID `0463` and certain range of Linux kernel versions (and possibly other platforms) which introduced an "USB quirk" which helped with some devices and broke communications with others. For more details, see:
+* https://github.com/networkupstools/nut/issues/630
+* https://github.com/networkupstools/nut/commit/a6b29f36fbc6acc8d2e2221dbf7c1053392232b5

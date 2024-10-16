@@ -30,3 +30,11 @@ Over time, NUT did not keep all eggs in one basket, and took advantage of a numb
 * Appveyor CI was later added for NUT for Windows builds in the cloud
 * CodeQL runs a number of scenarios in GitHub Actions, doing builds with various dependencies per scenario and scanning the resulting code
 * Several other options, as well as expansion of these, are still in the backlog
+
+A large part of the repetitive success in CI and actual development iterations was introduction of `ci_build.sh` script (inspired by ZeroMQ and their ZProject generator) which ties together many high-level build scenarios and the environment variables or configure options involved there.
+
+# More reading
+
+The [config-prereqs document](https://github.com/networkupstools/nut/blob/master/docs/config-prereqs.txt) (also seen [as a rendered page on NUT website](https://networkupstools.org/docs/user-manual.chunked/_build_prerequisites_to_make_nut_from_scratch_on_various_operating_systems.html)) details tools and dependencies that were added on NUT CI build environments, which now cover many operating systems. This should provide a decent starting point for the build on yours (PRs to update the document are welcome!)
+
+If you got to this page looking for information on how NUT was built and tested, so you can troubleshoot or fix your installations, please peruse the links in the Wiki page footer below, notably the pages on "in-place builds", "NUT debug settings" and "nut-driver-enumerator (NDE)".

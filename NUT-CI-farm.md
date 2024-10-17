@@ -2,7 +2,7 @@
 
 For over a quarter of a century, the Network UPS Tools project has helped various systems and platforms monitor their UPSes and shut down safely.
 
-In fact, we shyly consider ourselves such a part of critical infrastructure, that wherever NUT worked before, our new releases should still build and work to the best extent possible -- meaning not only cutting-edge releases of operating systems and gaining ground on new ones, but also supporting old boxes confined to whatever version they ran when built some 20 years ago (perhaps when they were last rebooted, no less). "They don't make 'em like this anymore" ;)
+In fact, we shyly consider ourselves such a part of critical infrastructure, that wherever NUT worked before, our new releases should still build and work to the best extent possible -- meaning not only chasing cutting-edge releases of operating systems and gaining ground on new ones, but also supporting old boxes confined to whatever version they ran when built some 20 years ago (perhaps when they were last rebooted, no less). "They don't make 'em like this anymore" ;)
 
 # What
 

@@ -75,6 +75,8 @@ Since link:https://github.com/networkupstools/nut/pull/683[PR #683] many NUT dae
 
 In particular, this allows to (temporarily) change verbosity for production services without editing or otherwise impacting their service methods, init-scripts, etc. For `upsd` and `upsmon` daemons (but not for drivers) the `-c reload` activity or equivalent reaction to `SIGHUP` should take the modified setting into account "on the fly".
 
+Also note that for `upsdrvctl` the `-D` option(s) apply to logging from the tool itself; since NUT v2.8.0 an additional `-d` passes the selected verbosity level to the driver(s) also.
+
 ## NUT v2.7.4 and older
 
 A typical change to bump debug verbosity would look like this:

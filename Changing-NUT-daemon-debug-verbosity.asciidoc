@@ -15,7 +15,7 @@ For more details about `LIBUSB_DEBUG` support, see:
 
 * https://github.com/networkupstools/nut/issues/2616
 * https://github.com/networkupstools/nut/pull/2649
-* https://libusb.sourceforge.io/api-1.0/group__libusb__lib.html#ga2d6144203f0fc6d373677f6e2e89d2d2
+* link:https://libusb.sourceforge.io/api-1.0/group__libusb__lib.html#ga2d6144203f0fc6d373677f6e2e89d2d2[LibUSB API 1.0 docs]
 
 ## NUT v2.8.1 (and newer)
 

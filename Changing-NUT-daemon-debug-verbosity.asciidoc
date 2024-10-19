@@ -9,6 +9,8 @@ Note that normally you should remove (comment away) the `debug_min=...` setting 
 
 ## Current development version (future NUT v2.8.3+)
 
+While different NUT programs historically default to different casing of their configuration key words, and initial implementation of `DEBUG_MIN` and `debug_min` settings varied to match the particular program, they should now be matched case-insensitively for simplicity. Documentation still suggests examples in same style as the rest of respective configuration file.
+
 Support was added for `LIBUSB_DEBUG` option in `ups.conf` (or driver command-line options) to act same way as libusb's same-named environment variable, and get log messages from the library itself. This is orthogonal to NUT programs' own debug settings. You can change it at run-time by setting a value in driver configuration, e.g. `LIBUSB_DEBUG=4` for max verbosity, and reloading the driver. Note that unlike `debug_min` setting, commenting away the line does not work to tone it down -- you would have to set it to `0` explicitly and reload again (or let https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)[NDE] take care of it on some platforms).
 
 For more details about `LIBUSB_DEBUG` support, see:

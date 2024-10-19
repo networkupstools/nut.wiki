@@ -1,7 +1,7 @@
 Welcome to the Network UPS Tools (NUT) project Wiki, and feel free to contribute tricks and insights.
 
 While there are several good entries in the menu, ones referenced most frequently in issue discussions include:
-* [Building NUT for in-place upgrades or non-disruptive tests](https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests)
+* [Building NUT for in-place upgrades or non-disruptive tests](https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests) and [Using NIT (NUT Integration Test suite) sandbox](https://github.com/networkupstools/nut/wiki/Using-NIT-(NUT-Integration-Test-suite)-sandbox)
 * [Technicalities: Customizing (NUT) config files and scripts delivered by packaging](https://github.com/networkupstools/nut/wiki/Technicalities:-Customizing-(NUT)-config-files-and-scripts-delivered-by-packaging)
 * [Links to distribution packaging recipes and repository sections](https://github.com/networkupstools/nut/wiki/Links-to-distribution-packaging-recipes-and-repository-sections)
 * Troubleshooting `upsdrvctl` drivers not starting ("insufficient permissions on everything") possibly due to [nut-driver-enumerator (NDE) services](https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)) having been there before you with NUT 2.8.x

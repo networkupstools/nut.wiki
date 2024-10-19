@@ -69,7 +69,7 @@ Also since link:https://github.com/networkupstools/nut/pull/1915[PR #1915], nume
 
 * For systemd units as well as init scripts which parse the `nut.conf` file (or similar collection of shell environment variable settings), a `NUT_DEBUG_LEVEL=NUM` can be set there. Note it would have effect after restarting any NUT daemons (drivers, server, monitor...) which use this file, and persist after commenting the setting away until all such daemons are restarted again.
 
-## NUT v2.8.0
+## NUT v2.8.0 (and newer)
 
 Since link:https://github.com/networkupstools/nut/pull/683[PR #683] many NUT daemons support a `debug_min NUMBER` setting (with upper-/lower-casing to match other keywords in respective configuration files) which allows to set a non-zero initial debug verbosity for the respective program, without affecting the fore-/back-ground mode. That effort also added explicit `-F` and `-B` CLI options to many daemons, to request a fore-/back-ground mode explicitly, with default behavior remaining backwards-compatible (go to background unless debugging).
 

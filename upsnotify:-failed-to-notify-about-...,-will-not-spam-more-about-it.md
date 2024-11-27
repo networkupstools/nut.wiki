@@ -1,4 +1,5 @@
 Questions afloat regarding `upsnotify: failed to notify about state 2: no notification tech defined, will not spam more about it`: with some service frameworks (systemd, kubernetes et al from what I'm told) there are hooks to let the managed programs tell the framework that they completed initialization and are ready to serve requests -- rather than the framework assuming that "forking happened, means server is ready". Similarly there are watchdog heartbeats, notifications of planned graceful exit, etc.
+  * NOTE: Since NUT v2.8.3, these messages would include a text name of the state and not its internal code number, to be more useful in the field.
 
 Currently NUT has an extensible `upsnotify()` method in `common.c` to handle these, with one implementation for systemd (as of NUT v2.8.1 release).
 

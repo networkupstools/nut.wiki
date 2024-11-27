@@ -21,5 +21,5 @@ This error message usually deals with a couple of situations:
   * This can also be alleviated by starting the driver as `root` and configuring it to not drop the privileges (`user=root` in `ups.conf` section for the device) as a temporary fix and to check that this is the case at all (ideally, the fewer programs run with high privileges -- the better).
 
 * Someone else has hold of the device and libusb can't take it as exclusively as NUT needs (use `lsof`/`fuser`/... to check if any other programs hold it; maybe another copy of your driver program running as a service vs. manually, in debugger etc.)
-  * See also: Troubleshooting `upsdrvctl` drivers not starting ("insufficient permissions on everything" or "Can't claim USB device [VVVV:PPPP]@0/0: Entity not found") possibly due to [nut-driver-enumerator (NDE) services](https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)) having been there before you with NUT 2.8.x.
+  * See also: _Troubleshooting `upsdrvctl` drivers not starting ("insufficient permissions on everything" or "Can't claim USB device [VVVV:PPPP]@0/0: Entity not found") possibly due to [nut-driver-enumerator (NDE) services](https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)) having been there before you with NUT 2.8.x_.
 

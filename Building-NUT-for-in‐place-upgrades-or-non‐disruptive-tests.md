@@ -84,6 +84,12 @@ Note that `make install` does not currently handle all the nuances that packagin
 
 At this point you should revise the locations for PID files (e.g. `/var/run/nut`) and pipe files (e.g. `/var/state/ups`) that they exist and permissions remain suitable for NUT run-time user selected by your configuration, and typically stop your original NUT drivers, data-server (upsd) and upsmon, and restart them using the new binaries.
 
+On systems with `udev`, apply new NUT rules:
+````
+:; sudo udevadm control --reload-rules
+:; sudo udevadm trigger
+````
+
 ### Replacing a systemd deployment
 
 Although mentioned in the `config-prereqs` document, remember to `apt install libsystemd-dev` for the `--with-libsystemd` flag to work (notifications and better service readiness integration). With prerequisites in place, it should be automatically detected and enabled by default.

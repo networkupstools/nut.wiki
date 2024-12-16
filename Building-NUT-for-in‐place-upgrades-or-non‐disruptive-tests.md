@@ -121,6 +121,8 @@ You may also have to restart (or reload if supported) some system services if yo
 
 Alternately, if you just want to test a newly built driver -- especially if you added support for new USB `VID:PID` pairs -- make sure it starts as `root` (`sudo DRIVERNAME -u root ...` on command line, or `RUN_AS_USER` in `ups.conf`), and does not care much about `devfs` permissions.
 
+You can see an example unit deployment detailed in [NUT systemd service units](https://github.com/networkupstools/nut/wiki/NUT-systemd-service-units) page.
+
 ### Iterating with a systemd deployment
 
 If you are iterating NUT builds from GitHub, or local development branches, you may get away with shorter constructs to just restart the services (if you know there were no changes to unit file definitions), e.g.:

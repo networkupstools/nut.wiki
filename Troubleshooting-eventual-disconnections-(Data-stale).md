@@ -12,7 +12,8 @@ Discussions at:
 
 ...and countless others suggest that certain controllers may disconnect (often via USB reset) if there was no interaction for more than some time, e.g. 20 sec, while others may be overwhelmed by interactions too frequent and intense, causing the UPS controller to stall or reboot.
 
-Such situations may need to balance `pollinterval` (for `usbhid-ups`; see manpages about equivalent settings for other drivers where available) to be frequent enough to keep the connection alive with their model, and modest enough to not outstay the welcome.
+Such situations may need to balance `pollinterval` (max delay between data gathering cycles, default 2s) to be frequent enough to keep the connection alive with their model, and modest enough to not outstay the welcome. Note there is also `pollfreq` for `usbhid-ups` (full vs. partial updates, default 30s); see manpages about equivalent settings for other drivers where available.
+* CPS devices can benefit from the `pollonly` flag in `usbhid-ups`
 
 There was some work in the lead-up to NUT v2.8.0 release and/or soon after it, which should have improved the drivers' own ability to detect a connection loss/freeze and try to reconnect, e.g. [PR #1335](https://github.com/networkupstools/nut/pull/1335), [PR #1430](https://github.com/networkupstools/nut/pull/1430), [PR #1632](https://github.com/networkupstools/nut/pull/1632), and possibly others.
 

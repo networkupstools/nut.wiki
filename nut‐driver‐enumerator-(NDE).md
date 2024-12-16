@@ -2,6 +2,8 @@
 
 The `nut-driver-enumerator` (NDE) feature is provided since NUT v2.8.0 release to facilitate automatic service unit instance creation for each NUT device driver definition, so that the drivers for each device have independent life-cycles (unlike the singular `nut-driver` units in earlier releases, or singular init-scripts using `upsdrvctl` by default without specific device names).
 
+You can see an example unit deployment detailed in [NUT systemd service units](https://github.com/networkupstools/nut/wiki/NUT-systemd-service-units) page.
+
 # Pros
 
 Benefits include, for example, that:

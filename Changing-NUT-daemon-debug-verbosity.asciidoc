@@ -6,14 +6,14 @@
 You may be directed to this page to collect a driver initialization debug dump. With NUT v2.8.0 or newer, there is a `-d NUM` parameter to driver programs, instructing them to dump the collected information and exit after `NUM` collection cycles. With older NUT releases, you would have to monitor the driver debug log, and press `Ctrl+C` after it visibly begins looping, with device interaction and `pollinterval`-long delays (some time after it reports `SETINFO driver.parameter.pollinterval`).
 
 * 2.8.x example:
-````
+----
 :; usbhid-ups -a MyUPS -DDDDDD -d1
-````
+----
 * 2.7.x and older example:
-````
+----
 :; nutdrv_qx -a MyUPS -DDDDDD
 ### Press Ctrl+C when it begins looping
-````
+----
 
 If requested to collect this information, paste it into the discussion or attach as a file.
 

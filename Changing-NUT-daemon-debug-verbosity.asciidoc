@@ -1,6 +1,24 @@
 # Overview
 :toc:
 
+## TL;DR
+
+You may be directed to this page to collect a driver initialization debug dump. With NUT v2.8.0 or newer, there is a `-d NUM` parameter to driver programs, instructing them to dump the collected information and exit after `NUM` collection cycles. With older NUT releases, you would have to monitor the driver debug log, and press `Ctrl+C` after it visibly begins looping, with device interaction and `pollinterval`-long delays (some time after it reports `SETINFO driver.parameter.pollinterval`).
+
+* 2.8.x example:
+````
+:; usbhid-ups -a MyUPS -DDDDDD -d1
+````
+* 2.7.x and older example:
+````
+:; nutdrv_qx -a MyUPS -DDDDDD
+### Press Ctrl+C when it begins looping
+````
+
+If requested to collect this information, paste it into the discussion or attach as a file.
+
+## The bigger picture
+
 NUT programs emit many messages to trace progress and provide other hints as deemed needed by developers and other contributors, with somewhat arbitrarily assigned verbosity levels for each message: 0 being (almost) silent, 1 being the top-level overview of activity, and greater numbers adding more levels of detail (or noise). When NUT programs are started, a debug verbosity level can be configured by command-line arguments or other means (depending on NUT version), which means that messages with that or lower (closer to 0) level become visible on standard error channel and/or syslog.
 
 The way to configure the verbosity setting depends on NUT version: with 2.8.0 or newer (e.g. custom builds) there are `debug_min NUM` settings for `ups.conf`, `upsd.conf`, `upsmon.conf` so it suffices just to edit the suitable config and reload/restart the daemon. For 2.7.4 and older releases, you have to edit their init-scripts or systemd units to add a `-D` parameter for one more level (max practical verbosity is 6, so `-DDDDDD` is common) and keep in mind that debug enabled via command-line puts the program into foreground mode (you may have to add `&` in init scripts, change `Type` in systemd units, etc.)

@@ -112,6 +112,7 @@ For modern Linux distributions with systemd this could go like below, to re-enab
    sudo systemctl disable nut.target nut-driver.target nut-monitor nut-server nut-driver-enumerator.path nut-driver-enumerator.service && \
    sudo systemctl enable  nut.target nut-driver.target nut-monitor nut-server nut-driver-enumerator.path nut-driver-enumerator.service && \
    { sudo systemctl restart udev || true ; } && \
+   sudo ./scripts/upsdrvsvcctl/nut-driver-enumerator.sh --reconfigure && \
    sudo systemctl restart nut-driver-enumerator.service nut-monitor nut-server
 ````
 
@@ -142,6 +143,9 @@ If you are iterating NUT builds from GitHub, or local development branches, you 
    sudo systemd-tmpfiles --create && \
    sudo systemctl restart nut-driver-enumerator.service nut-monitor nut-server
 ````
+
+NOTE: You may need to `sudo ./scripts/upsdrvsvcctl/nut-driver-enumerator.sh --reconfigure` if your code changes involve the NDE script itself (so it *thinks* the driver wrapping unit is already configured well, but in fact is not up to your latest spec).
+
 
 ## Preferring the custom NUT build over packaged one
 

@@ -32,7 +32,7 @@ If you want to quickly test a particular pull request, see the link on top of th
 ````
 :; cd /tmp
 ### Checkout https://github.com/jimklimov/nut/tree/issue-1234
-:; git clone https://github.com/jimklimov/nut -b issue-1234 nut-issue-1234
+:; git clone https://github.com/jimklimov/nut  -b  issue-1234 nut-issue-1234
 :; cd nut-issue-1234
 ...
 ````

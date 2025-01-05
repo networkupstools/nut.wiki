@@ -118,6 +118,8 @@ For modern Linux distributions with systemd this could go like below, to re-enab
 
 Note the several attempts to stop old service units -- naming did change from 2.7.4 and older releases, through 2.8.0, and up to current codebase.
 
+Since [PR #2746](https://github.com/networkupstools/nut/pull/2746) (to be released in NUT v2.8.3) you can also `sudo systemctl preset-all` but beware -- this instills an opinionated selection of enabled and disabled units, so can override whatever you have customized locally. See [the `nut-systemd.preset` file](https://github.com/networkupstools/nut/blob/master/scripts/systemd/nut-systemd.preset) for more details.
+
 You may also have to restart (or reload if supported) some system services if your updates impact them, like `udev` for updates USB support (note also [PR #1342](https://github.com/networkupstools/nut/pull/1342) regarding change from `udev.rules` to `udev.hwdb` file with NUT v2.8.0 or later -- may have to remove the older one manually).
 
 Alternately, if you just want to test a newly built driver -- especially if you added support for new USB `VID:PID` pairs -- make sure it starts as `root` (`sudo DRIVERNAME -u root ...` on command line, or `RUN_AS_USER` in `ups.conf`), and does not care much about `devfs` permissions.

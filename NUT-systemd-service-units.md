@@ -2,6 +2,8 @@ As originally detailed for https://github.com/networkupstools/nut/issues/2721#is
 
 Some distributions, manual installations e.g. when [Building NUT for in‐place upgrades or non‐disruptive tests](https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests), and/or end-user craftiness can leave some important units disabled from auto-start. You can see site-local configuration under your `/etc/systemd/system/` directory (there are more locations for packaged `/usr/lib/systemd`, core `/lib/systemd/`, or run-time `/run/systemd/` which are not of interest at the moment).
 
+Since [PR #2746](https://github.com/networkupstools/nut/pull/2746) (to be released in NUT v2.8.3) you can also `sudo systemctl preset-all` but beware -- this instills an opinionated selection of enabled and disabled units, so can override whatever you have customized locally. See the [`nut-systemd.preset`](https://github.com/networkupstools/nut/blob/master/scripts/systemd/nut-systemd.preset) file for more details. That PR also adds `nut-logger` (wrapping of `upslog` daemon as a service, disabled by default).
+
 Generally note that in systemd:
 * the `unitname.d` directories allow "drop-in" customizations over the default unit as delivered by packaging and/or allowing instantiation (e.g. `nut-driver@.service` definition);
 * links to `/dev/null` mark masked services that should never get enabled or started;

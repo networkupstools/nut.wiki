@@ -13,7 +13,7 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 5. run `sudo apt-get -y install git` if you do not already have Git installed
 6. clone the source to your working directory: `git clone https://github.com/networkupstools/nut.git`
 7. `cd nut` and run `./autogen.sh`
-8. run this mega-command:
+8. run this mega-command (alternatively, consult https://salsa.debian.org/debian/nut/-/blob/debian/debian/rules for current and historic definitions used in actual packaging):
 ```
 ./configure --prefix=/usr \
 --includedir=/usr/include --mandir=/usr/share/man \

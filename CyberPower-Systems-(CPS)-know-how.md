@@ -30,3 +30,7 @@ See links from https://github.com/networkupstools/nut/wiki/Troubleshooting-event
 >        upsc cps-big battery.charge.low; echo ""; \
 >    done
 > ````
+
+## New CPS UPS not found after a replacement of an older one
+
+Be sure to re-detect the devices, e.g. with `nut-scanner`. According to https://github.com/networkupstools/nut/issues/2447#issuecomment-2756693742 an issue hard to note was that despite being the same model, the vendor string reported via USB had changed from `CyberPower Systems` to `CYBER POWER`, hence `usbhid-ups` failed to match it with the old config.

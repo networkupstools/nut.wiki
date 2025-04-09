@@ -5,9 +5,11 @@
 
 You may be directed to this page to collect a driver initialization debug dump. With NUT v2.8.0 or newer, there is a `-d NUM` parameter to driver programs, instructing them to dump the collected information and exit after `NUM` collection cycles. With older NUT releases, you would have to monitor the driver debug log, and press `Ctrl+C` after it visibly begins looping, with device interaction and `pollinterval`-long delays (some time after it reports `SETINFO driver.parameter.pollinterval`).
 
-* 2.8.x example:
+* 2.8.x examples:
 ----
 :; usbhid-ups -a MyUPS -DDDDDD -d1
+
+:; NUT_DEBUG_PID=true upsdrvctl -DDDDDD -d start (upsname)
 ----
 * 2.7.x and older example:
 ----
@@ -98,6 +100,32 @@ Aug 05 12:26:21 pve usbhid-ups[2790307]: Applying debug level 0 received during 
 Also since link:https://github.com/networkupstools/nut/pull/1915[PR #1915], numerous daemons (`upsd`, `upsmon`, drivers, `upsdrvctl`, `upssched`) which accepted `-D` option for debug setting previously, now can also honour a `NUT_DEBUG_LEVEL=NUM` environment variable if no `-D` arguments were provided. Unlike those arguments, the environment variable does not enforce that daemons run in foreground mode by default.
 
 * For systemd units as well as init scripts which parse the `nut.conf` file (or similar collection of shell environment variable settings), a `NUT_DEBUG_LEVEL=NUM` can be set there. Note it would have effect after restarting any NUT daemons (drivers, server, monitor...) which use this file, and persist after commenting the setting away until all such daemons are restarted again.
+
+It is also worth mentioning that since link:https://github.com/networkupstools/nut/pull/2118[PR #2118], if the `NUT_DEBUG_PID` environment variable is exported by caller (with any value), the current NUT program's process ID is added to tags with debug-level identifiers. This may be useful when many NUT daemons write to the same console or log file (e.g. forking child/parent of `upsmon`, or drivers launched by `upsdrvctl` vs. the tool itself). For example:
+
+----
+:; NUT_DEBUG_PID=true upsdrvctl -DDDDDD -d start
+Network UPS Tools upsdrvctl - UPS driver controller 2.8.2.2705.2-2707+gd07234c5b (development iteration after 2.8.2)
+   0.000000     [D1:3833091] upsdrvctl commanding all drivers (2 found): start
+   0.000015     Starting "all" drivers but requested the debug mode without backgrounding!This request will not wait for driver(s) to complete their initialization.
+   0.000020     [D1:3833091] Starting UPS: eco650
+   0.000201     [D1:3833091] WARNING: Requested a debugging level but not explicitly a backgrounding mode - driver may never try to fork away; however the upsdrvctl tool will fork it and not wait.
+   0.000211     [D2:3833091] 1 remaining attempts
+   0.000215     [D2:3833091] exec:  /usr/local/ups/bin/dummy-ups -DDDDDD -a eco650
+   0.000320     [D2:3833091] Starting driver with debug but without explicit backgrounding: will not wait for it to fork and detach, continuing...
+...
+   0.000491     [D1:3833091] upsdrvctl: successfully finished
+   0.000498     [D1:3833091] Completed the job of upsdrvctl tool, cleaning up and exiting now
+   0.000503     [D1:3833091] Completed the job of upsdrvctl tool, clean-up finished, exiting now
+...
+   0.000001     [D5:3833093] send_to_all: SETINFO driver.state "init.starting"
+Network UPS Tools 2.8.2.2705.2-2707+gd07234c5b (development iteration after 2.8.2) - Generic HID driver 0.62
+USB communication driver (libusb 1.0) 0.50
+   0.000040     [D1:3833093] upsdrv_makevartable...
+   0.000059     [D5:3833093] send_to_all: SETINFO driver.version.usb "libusb-1.0.24 (API: 0x01000108)"
+   0.000065     [D1:3833093] Using USB implementation: libusb-1.0.24 (API: 0x01000108)
+
+----
 
 ## NUT v2.8.0 (and newer)
 

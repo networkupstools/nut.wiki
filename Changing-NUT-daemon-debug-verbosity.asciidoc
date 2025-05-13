@@ -27,7 +27,11 @@ The way to configure the verbosity setting depends on NUT version: with 2.8.0 or
 
 Note that normally you should remove (comment away) the `debug_min=...` setting from config files (or added `-D...` CLI arguments in older scripts) when all runs okay and you are not troubleshooting, otherwise your syslog and associated storage would be needlessly stressed.
 
-## Current development version (future NUT v2.8.3+)
+## Current development version (future NUT v2.8.4+)
+
+No changes yet about debugging.
+
+## NUT v2.8.3 (and newer)
 
 While different NUT programs historically default to different casing of their configuration key words, and initial implementation of `DEBUG_MIN` and `debug_min` settings varied to match the particular program, they should now be matched case-insensitively for simplicity. Documentation still suggests examples in same style as the rest of respective configuration file.
 

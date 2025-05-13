@@ -6,12 +6,17 @@
 You may be directed to this page to collect a driver initialization debug dump. With NUT v2.8.0 or newer, there is a `-d NUM` parameter to driver programs, instructing them to dump the collected information and exit after `NUM` collection cycles. With older NUT releases, you would have to monitor the driver debug log, and press `Ctrl+C` after it visibly begins looping, with device interaction and `pollinterval`-long delays (some time after it reports `SETINFO driver.parameter.pollinterval`).
 
 * 2.8.x examples:
++
 ----
 :; usbhid-ups -a MyUPS -DDDDDD -d1
 
 :; NUT_DEBUG_PID=true upsdrvctl -DDDDDD -d start (upsname)
 ----
+
+  - Keep in mind potential conflict of manually-started drivers (directly or via `upsdrvctl`) with an NDE-wrapped service instance for the driver, see https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)[NDE page] for more details
+
 * 2.7.x and older example:
++
 ----
 :; nutdrv_qx -a MyUPS -DDDDDD
 ### Press Ctrl+C when it begins looping
@@ -143,7 +148,7 @@ Also note that for `upsdrvctl` the `-D` option(s) apply to logging from the tool
 :; upsdrvctl -DDDDDD -d start upsname
 ----
 
-* Keep in mind potential conflict with an NDE-wrapped service instance for the driver, see https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)[NDE page] for more details
+* Keep in mind potential conflict of manually-started drivers (directly or via `upsdrvctl`) with an NDE-wrapped service instance for the driver, see https://github.com/networkupstools/nut/wiki/nut%E2%80%90driver%E2%80%90enumerator-(NDE)[NDE page] for more details
 
 ## NUT v2.7.4 and older
 

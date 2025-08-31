@@ -18,8 +18,10 @@ Link: https://github.com/masterwishx/NUT-UPS-InfluxDBv2
 Example screenshots:
 
 * Quick info:
-  ![Screenshot 2024-09-27 210635-2](https://github.com/user-attachments/assets/e7c55917-1e56-4024-85bc-dd79294c0968)
+![Screenshot 2025-08-31 223538](https://github.com/user-attachments/assets/375366cb-0bf0-4a47-a4b3-a6273783678b)
 * Advanced info:
-  ![Screenshot 2024-09-27 211641](https://github.com/user-attachments/assets/2b088b64-fd0d-42ad-9443-2496f1c1daa9)
+![Screenshot 2025-08-31 222731](https://github.com/user-attachments/assets/b52291f3-d0b1-4202-a126-758b28a85738)
 * Consumption/Costs history:
-  ![Screenshot 2024-09-27 211653](https://github.com/user-attachments/assets/c9f9da93-95ce-44a9-97f7-0da92f178b29)
+![Screenshot 2025-08-31 223156](https://github.com/user-attachments/assets/9571e225-a49f-409f-b63b-71969f2078ac)
+![Screenshot 2025-08-31 223204](https://github.com/user-attachments/assets/1e3de1db-77eb-4212-971a-44ad6e43015e)
+

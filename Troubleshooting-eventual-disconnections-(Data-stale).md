@@ -35,3 +35,5 @@ Apr  3 19:39:00 Tower usbhid-ups[13220]: Reconnecting. If you saw
 A different situation may concern MGE/Eaton devices specifically with USB ID `0463` and certain range of Linux kernel versions (and possibly other platforms) which introduced an "USB quirk" which helped with some devices and broke communications with others. For more details, see:
 * https://github.com/networkupstools/nut/issues/630
 * https://github.com/networkupstools/nut/commit/a6b29f36fbc6acc8d2e2221dbf7c1053392232b5
+
+As highlighted in https://github.com/networkupstools/nut/issues/1341#issuecomment-3323150156 there may be subtle incompatibilities between USB hubs and on-device controllers (e.g. older ones using only USB 1.1 while newer ones do not support the old standard, so extra devices are added into the chain). Another problem that can come up with such disconnections and re-connections is that it eventually reaches the maximum USB device number (254), at which point it completely hangs. A sort of mitigation/monitoring script is proposed in that comment.

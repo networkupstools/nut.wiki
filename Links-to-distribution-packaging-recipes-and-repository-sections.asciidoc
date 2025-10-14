@@ -48,6 +48,7 @@ NOTE: Please keep in sync with `docs/download.txt` over time
 - illumos/Solaris:
     * link:https://github.com/OpenIndiana/oi-userland/tree/oi/hipster/components/sysutils/nut[OpenIndiana oi-userland recipe]
       and link:https://pkg.openindiana.org/hipster/en/search.shtml?token=nut&action=Search[OpenIndiana latest rolling builds]
+    * link:https://github.com/TritonDataCenter/pkgsrc/tree/trunk/sysutils/ups-nut[SmartOS pkgsrc recipe] (with https://pkgsrc.smartos.org/ maintaining builds for SmartOS/illumos, macOS, Linux, NetBSD)
 
 - Storage appliances and other integrations (often based on one of the above):
     * link:https://github.com/networkupstools/nut/labels/unraid[unRaid]: https://github.com/dmacias72/NUT-unRAID/ and https://github.com/SimonFair/NUT-unRAID/

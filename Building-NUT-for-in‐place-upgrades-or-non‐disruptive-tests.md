@@ -87,7 +87,7 @@ This goes similar to usual build and install from Git:
 
 Note that `make install` does not currently handle all the nuances that packaging installation scripts would, such as customizing filesystem object ownership, daemon restarts, etc. or even creating locations like `/var/state/ups` and `/var/run/nut` as part of the `make` target (but e.g. the delivered `systemd-tmpfiles` configuration can handle that for a large part of the audience).
 
-An experimental `sudo make install-as-root` capability is now provided (for more details see [issue #1298](https://github.com/networkupstools/nut/issues/1298) and [PR #2761](https://github.com/networkupstools/nut/pull/2761)). Beside creating the locations (but still not user/group accounts!) which apply to all POSIX platforms, this recipe also takes care of service reconfiguration with Linux systemd (in fact, based on older examples listed below) or Solaris/illumos SMF. Still, while it was tested on a few systems, regard it as experimental and potentially dangerous (running as `root` and all that), and revise the [Makefile.am](https://github.com/networkupstools/nut/blob/master/Makefile.am) to be sure about what it does. Alternately, if you have GNU make, you can run `(g)make --trace install-as-root` (verbosely and NOT as `root`), so `make` would print out the scriptlet it is going to run after all the variable substitutions, and exit the recipe as soon as it detects the lack of privileges.
+> NOTE: An experimental `sudo make install-as-root` capability is now provided (for more details see [issue #1298](https://github.com/networkupstools/nut/issues/1298) and [PR #2761](https://github.com/networkupstools/nut/pull/2761)). Beside creating the locations (but still not user/group accounts!) which apply to all POSIX platforms, this recipe also takes care of service reconfiguration with Linux systemd (in fact, based on older examples listed below) or Solaris/illumos SMF. Still, while it was tested on a few systems, regard it as experimental and potentially dangerous (running as `root` and all that), and revise the [Makefile.am](https://github.com/networkupstools/nut/blob/master/Makefile.am) to be sure about what it does. Alternately, if you have GNU make, you can run `(g)make --trace install-as-root` (verbosely and NOT as `root`), so `make` would print out the scriptlet it is going to run after all the variable substitutions, and exit the recipe as soon as it detects the lack of privileges.
 
 At this point you should revise the locations for PID files (e.g. `/var/run/nut`) and pipe files (e.g. `/var/state/ups`) that they exist and permissions remain suitable for NUT run-time user selected by your configuration, and typically stop your original NUT drivers, data-server (upsd) and upsmon, and restart them using the new binaries.
 
@@ -98,6 +98,8 @@ On systems with `udev`, apply new NUT rules:
 ````
 
 ### Replacing a systemd deployment
+
+> NOTE: If you've quickly skipped here, see suggestions above about `make install-as-root` capability as an option
 
 Although mentioned in the `config-prereqs` document, remember to `apt install libsystemd-dev` for the `--with-libsystemd` flag to work (notifications and better service readiness integration). With prerequisites in place, it should be automatically detected and enabled by default.
 

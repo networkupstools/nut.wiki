@@ -13,6 +13,8 @@ Otherwise if you need to modify the sourcecode, follow step 3 to 8.
 Based on Issue [#736](../issues/736) and [#737](../issues/737) i had to recompile the apcupsd-usb driver for FreeBSD/FreeNAS 11.1 .
 
 
+See also [Prerequisites for building NUT on different OSes (FreeBSD)](https://networkupstools.org/docs/qa-guide.chunked/_prerequisites_for_building_nut_on_different_oses.html#_freebsd_12_2)
+
 ### What i did:
 
 1. Download [FreeBSD 11.1 iso](http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/ISO-IMAGES/11.1/FreeBSD-11.1-RELEASE-amd64-disc1.iso) (the right equivalent to FreeNAS 11.1)

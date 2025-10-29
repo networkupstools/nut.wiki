@@ -28,7 +28,7 @@ For platforms already supported by NUT CI builds it can be helpful to read corre
 
 To build the current tip of development iterations (usually after PR merges that passed CI, reviews and/or other tests), just clone the NUT repository and "master" branch should get checked out by default (also can request that explicitly, per example posted below).
 
-If you want to quickly test a particular pull request, see the link on top of the PR page that says "...wants to merge ... from <repo>:<branch>" and copy the proposed-source URL of that "from" part. For example, this says "jimklimov:issue-1234" and links to "https://github.com/jimklimov/nut/tree/issue-1234". For git-cloning, just paste into the shell and replace the `/tree/` with "` -b `" CLI option like this; it may be helpful to use a dedicated directory for that PR (e.g. `nut-issue-1234`) rather than plain `nut` as in some examples below for `master`-branch builds (defaulted per repository name):
+If you want to quickly test a particular pull request, see the link on top of the PR page that says "...wants to merge ... from <repo>:<branch>" and copy the proposed-source URL of that "from" part. For example, this says `jimklimov:issue-1234` and links to "https://github.com/jimklimov/nut/tree/issue-1234". For git-cloning, just paste into the shell and replace the `/tree/` with "` -b `" CLI option like this; it may be helpful to use a dedicated directory for that PR (e.g. `nut-issue-1234`) rather than plain `nut` as in some examples below for `master`-branch builds (defaulted per repository name):
 ````
 :; cd /tmp
 ### Checkout https://github.com/jimklimov/nut/tree/issue-1234
@@ -38,6 +38,8 @@ If you want to quickly test a particular pull request, see the link on top of th
 ````
 
 ## Testing with CI helper
+
+For most of the practical applications (e.g. testing if a new NUT driver program code fixes a problem you have had, before actually changing anything in your system) it suffices to configure a NUT build to be as similar as possible to what you have already installed from packaging, specifically to use same configuration file locations and user/group accounts, compile it, and run the driver program to probe your hardware, as detailed below. If it works (better than what you had before), you can proceed to different installation options detailed further below. If not -- you have not irreversibly changed anything in your system yet (just installed build prerequisite packages).
 
 NOTE: this uses the `ci_build.sh` script to arrange some rituals and settings, in this case primarily to default the choice of drivers to auto-detection of what can be built, and to skip building documentation. Also note that this script supports many other scenarios for CI and developers, managed by `BUILD_TYPE` and other environment variables, which are not explored here.
 

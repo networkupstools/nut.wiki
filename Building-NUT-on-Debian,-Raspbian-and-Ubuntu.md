@@ -9,6 +9,7 @@ Although there are recent versions of NUT in the [Debian][], Raspbian and [Ubunt
 1. make sure you have uncommented "deb-src" lines to match the "deb" lines in /etc/apt/sources*
 2. run `sudo apt-get update` if you had to change any sources
 3. run `sudo apt-get build-dep nut`
+3.1. optional: for a full build of NUT, revise [Prerequisites for building NUT on different OSes (Debian/Ubuntu)](https://networkupstools.org/docs/qa-guide.chunked/_prerequisites_for_building_nut_on_different_oses.html#_debian_ubuntu_and_derivatives) -- there were reports that the libusb prerequisites did not get pulled in this way
 4. optional: remove `asciidoc` (or install the build-deps manually, and omit asciidoc) to save a bit of build time
 5. run `sudo apt-get -y install git` if you do not already have Git installed
 6. clone the source to your working directory: `git clone https://github.com/networkupstools/nut.git`

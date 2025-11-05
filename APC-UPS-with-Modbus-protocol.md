@@ -4,6 +4,8 @@ But as of [PR #2063](https://github.com/networkupstools/nut/pull/2063) with init
 
 One caveat here is that the work with modbus from NUT relies on `libmodbus`, and the upstream project currently lacks the USB layer support. The author of PR #2063 linked above did implement it in https://github.com/EchterAgo/libmodbus/commits/rtu_usb (PR pending CLA acceptance in upstream) with instructions to build the custom `libmodbus` and then build NUT against it detailed in the PR #2063. A replica is retained in https://github.com/networkupstools/libmodbus/tree/rtu_usb fork.
 
+Another is that, per [issue #2603 discussion](https://github.com/networkupstools/nut/issues/2603#issuecomment-3487921790) and https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=224454 there may be problems building the library on FreeBSD due to its different implementation of libusb-1.0 compatible layer.
+
 Adapting the instructions from that PR and the later [issue #2348](https://github.com/networkupstools/nut/issues/2348):
 
 > To install the patched `libmodbus`, you need to get the code and install it into a prefix somewhere (e.g. `/usr/local` to not overlap with possible system-provided packages under `/usr`):

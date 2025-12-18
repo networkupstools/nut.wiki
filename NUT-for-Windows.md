@@ -20,5 +20,6 @@ Current NUT for Windows archives from CI are available at https://ci.appveyor.co
 
 ![image](https://github.com/user-attachments/assets/09186a85-85cc-4d62-8a66-7648273c6fde)
 
+According to setup details in https://github.com/networkupstools/nut/issues/3219#issuecomment-3667541746 it is even possible to use NUT CGI with native Windows IIS web server (note that discussion does deal with contemporary NUT issues which made the result not work, hopefully fixed by the end of that thread).
 
 As with other efforts, community help is welcome and desired with testing, feedback, documentation and other PRs, and in this case - also with completing the known-missing codebase, installer, systems integration for installation, privileges, shutdown...

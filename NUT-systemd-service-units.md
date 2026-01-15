@@ -79,3 +79,5 @@ Detailing the lines as they go:
 /etc/systemd/system/nut.target.wants/nut-monitor.service -> /lib/systemd/system/nut-monitor.service
 /etc/systemd/system/nut.target.wants/nut-server.service -> /lib/systemd/system/nut-server.service
 ````
+
+Also note that systemd drop-in files for site-specific nuances can be created by e.g. ansible recipes that manage a machine, an example of the YAML is posted at https://github.com/networkupstools/nut/issues/1983#issuecomment-3752530376

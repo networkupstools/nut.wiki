@@ -32,9 +32,17 @@ The way to configure the verbosity setting depends on NUT version: with 2.8.0 or
 
 Note that normally you should remove (comment away) the `debug_min=...` setting from config files (or added `-D...` CLI arguments in older scripts) when all runs okay and you are not troubleshooting, otherwise your syslog and associated storage would be needlessly stressed.
 
-## Current development version (future NUT v2.8.4+)
+/////////
+## Current development version (future NUT v2.8.6+)
 
 No changes yet about debugging.
+/////////
+
+## Current development version (future NUT v2.8.5+)
+
+* Since https://github.com/networkupstools/nut/pull/3277 :
+The `debug_min` setting in global section of `ups.conf` now applies also to `upsdrvctl` tool's own tracing.
+Note the global setting applies to both the tool and a started driver; another line in the driver's individual section can override that with a larger or smaller value (including a `debug_min=0`).
 
 ## NUT v2.8.3 (and newer)
 

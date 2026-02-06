@@ -1,7 +1,9 @@
 Per [issue #3301](https://github.com/networkupstools/nut/issues/3301) time may come when `apcupsd` users would want or have to become NUT users.
-This page would aggregate notes from early brave explorers to help ease the transition.
+This page would aggregate notes from early brave explorers to help ease the transition. We would welcome the first explorers to update it with factual suggestions about the migration ("In apcupsd-land we did this, and for NUT a similar concept/setup looks like this").
 
-It may be helpful to start with the [NUT Overview](https://networkupstools.org/docs/man/nut.html) page.
+It may be problematic to install both toolkits side-by-side with packaging on some systems allowing only one of the UPS management implementations, but it is recommended to build the recent NUT master branch anyway to try the newest features (and debug-ability ever growing), e.g. following instructions from https://github.com/networkupstools/nut/wiki/Building-NUT-for-in%E2%80%90place-upgrades-or-non%E2%80%90disruptive-tests and platform-specific prerequisites linked from there.
+
+It may be helpful to start with the [NUT Overview](https://networkupstools.org/docs/man/nut.html) page, generally with https://networkupstools.org/documentation.html and the [NUT Configuration Examples](https://github.com/networkupstools/ConfigExamples/releases/latest/download/ConfigExamples.pdf) book.
 
 ## Monitoring, Management, Shutdown setup
 

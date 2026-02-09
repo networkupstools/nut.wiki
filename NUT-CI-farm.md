@@ -31,6 +31,7 @@ Over time, NUT did not keep all eggs in one basket, and took advantage of a numb
 * [CircleCI](https://app.circleci.com/pipelines/github/networkupstools) was later added for MacOS/Homebrew builds in the cloud
 * [Appveyor CI](https://ci.appveyor.com/project/nut-travis/nut) was later added for NUT for Windows builds in the cloud
 * CodeQL runs a number of scenarios in GitHub Actions, doing builds with various dependencies per scenario and scanning the resulting code
+* A NUT project family on [Open Build System (OBS)](https://build.opensuse.org/project/subprojects/home:networkupstools) uses RPM `.spec` and DEB `.dsc` recipes to build PRs, tags and branch iterations on various Linux distributions; see comments and commits linked to [issue #1209](https://github.com/networkupstools/nut/issues/1209) for more details
 * Several other options, as well as expansion of these, are still in the backlog
 
 A large part of the repetitive success in CI and actual development iterations was introduction of `ci_build.sh` script (inspired by ZeroMQ and their ZProject generator) which ties together many high-level build scenarios and the environment variables or configure options involved there.

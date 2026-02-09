@@ -31,6 +31,7 @@ Over time, NUT did not keep all eggs in one basket, and took advantage of a numb
 * [CircleCI](https://app.circleci.com/pipelines/github/networkupstools) was later added for MacOS/Homebrew builds in the cloud
 * [Appveyor CI](https://ci.appveyor.com/project/nut-travis/nut) was later added for NUT for Windows builds in the cloud
 * CodeQL runs a number of scenarios in GitHub Actions, doing builds with various dependencies per scenario and scanning the resulting code
+* Other GitHub actions are used to prepare standard tarballs and pre-built documentation archives that users (or other CI systems) can download, and to publish the Python bindings to [Release PyPI](https://pypi.org/project/pynutclient/) and [Test PyPI](https://test.pypi.org/project/pynutclient/) repositories from master-branch increments, as applicable
 * A NUT project family on [Open Build System (OBS)](https://build.opensuse.org/project/subprojects/home:networkupstools) uses RPM `.spec` and DEB `.dsc` recipes to build PRs, tags and branch iterations on various Linux distributions; see comments and commits linked to [issue #1209](https://github.com/networkupstools/nut/issues/1209) for more details
 * Several other options, as well as expansion of these, are still in the backlog
 

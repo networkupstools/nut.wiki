@@ -31,7 +31,7 @@ And in that ZIP (posted as one artifact of this GHA job) there is the standard d
 
 ## RPM and DEB packages
 
-Similar to the above, a status from various OBS jobs would lead you to the Open Build System location for this branch or PR build:
+* Similar to the above, a status from various OBS jobs would lead you to the Open Build System location for this branch or PR build:
 <img width="621" height="289" alt="image" src="https://github.com/user-attachments/assets/ff05ba21-23a2-4ced-987b-fe719d47afcb" />
 
 * On top of the OBS package page, you can see the common download link:

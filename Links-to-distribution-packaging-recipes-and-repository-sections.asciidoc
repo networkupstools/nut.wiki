@@ -4,6 +4,12 @@ Hopefully this would allow users to reproduce packaged builds in their troublesh
 
 We also hope that it would let the distributions and the Network UPS Tools project itself cross-pollinate and identify any popular sore points, to address common issues in a fashion that helps everyone.
 
+See also:
+
+* https://github.com/networkupstools/nut/releases
+* https://networkupstools.org/download.html
+* [Finding recent development iteration artifacts](https://github.com/networkupstools/nut/wiki/Finding-recent-development-iteration-artifacts)
+
 NOTE: Please keep in sync with `docs/download.txt` over time
 
 - link:https://github.com/networkupstools/nut/[Main GitHub repository for NUT sources]

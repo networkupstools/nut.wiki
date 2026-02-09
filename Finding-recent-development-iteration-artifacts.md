@@ -9,6 +9,12 @@ Some reasons for pulling such artifacts are:
 
 WARNING: Note that currently the NUT project does not formally distribute packages well integrated with any particular OS distribution: the packages or equivalent binary archives are really a by-product of having the program files built for testing, with one test step involving `make install`. Notably, they may also be larger than a release package made by a distro might have been, due to possible presence of debug symbols, etc., and separation into sub-packages may differ from what an official package recipe for a distro might deliver.
 
+See also:
+
+* https://github.com/networkupstools/nut/releases
+* https://networkupstools.org/download.html
+* [Links to distribution packaging recipes and repository sections](https://github.com/networkupstools/nut/wiki/Links-to-distribution-packaging-recipes-and-repository-sections)
+
 ## Dist tarballs
 
 A standard concept in open-source building, these distribution archives aim to minimize the tooling needed on the ultimate builder's system to just the compilers and dependency libraries. Some generated and added scripts (including those from GNU autotools), as well as manual pages rendered from text into a "*roff" format, and other resource files, are included into such archive.

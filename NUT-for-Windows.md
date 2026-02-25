@@ -32,6 +32,10 @@ Current NUT for Windows archives from CI are available at https://ci.appveyor.co
 
 * For more details about finding and identifying the build YOU want, please see the [Finding recent development iteration artifacts](https://github.com/networkupstools/nut/wiki/Finding-recent-development-iteration-artifacts) page.
 
+## NUT for Windows storage footprint
+
+It is sadly known that pre-built NUT for Windows archives (at least those made by CI with debug information enabled) occupy about a gigabyte of disk space. The compressed archive however is a few dozen megabytes meaning those Windows library and program files are mostly sparse or have otherwise largely redundant contents. Some optimizations are being explored on the build recipe side, but it may always help to enable compression on the folder where you have unpacked the NUT archive.
+
 ## NUT for Windows CGI with IIS
 
 According to setup details in https://github.com/networkupstools/nut/issues/3219#issuecomment-3667541746 it is even possible to use NUT CGI with native Windows IIS web server (note that discussion does deal with contemporary NUT issues which made the result not work, hopefully fixed by the end of that thread).

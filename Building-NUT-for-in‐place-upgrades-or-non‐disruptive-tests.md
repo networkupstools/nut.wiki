@@ -28,6 +28,13 @@ For platforms already supported by NUT CI builds it can be helpful to read corre
 
 To build the current tip of development iterations (usually after PR merges that passed CI, reviews and/or other tests), just clone the NUT repository and "master" branch should get checked out by default (also can request that explicitly, per example posted below).
 
+````
+:; cd /tmp
+:; git clone -b master https://github.com/networkupstools/nut
+:; cd nut
+...
+````
+
 If you want to quickly test a particular pull request, see the link on top of the PR page that says "...wants to merge ... from <repo>:<branch>" and copy the proposed-source URL of that "from" part. For example, this says `jimklimov:issue-1234` and links to "https://github.com/jimklimov/nut/tree/issue-1234". For git-cloning, just paste into the shell and replace the `/tree/` with "` -b `" CLI option like this; it may be helpful to use a dedicated directory for that PR (e.g. `nut-issue-1234`) rather than plain `nut` as in some examples below for `master`-branch builds (defaulted per repository name):
 ````
 :; cd /tmp
